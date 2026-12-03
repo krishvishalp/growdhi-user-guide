@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growdhi AI for Shopify: Setup and User Guide</title>
+<style>
+  :root {
+    --ink: #1b1f2a; --muted: #5b6373; --line: #e3e6ee; --accent: #5b2a86; --accent-soft: #f3edf9;
+    --path-bg: #fff8e1; --path-line: #f0d98a; --note-bg: #eaf2ff; --note-line: #b9cff5;
+    --warn-bg: #fff1f0; --warn-line: #f3c2bd; --ok: #1a7f4b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 28px 80px; }
+  h1, h2, h3, h4 { line-height: 1.25; color: var(--ink); }
+  h1 { font-size: 34px; margin: 0 0 8px; }
+  h2 { font-size: 26px; margin: 56px 0 6px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); color: var(--accent); }
+  h3 { font-size: 20px; margin: 36px 0 8px; }
+  h4 { font-size: 16px; margin: 24px 0 6px; }
+  p { margin: 8px 0 12px; }
+  a { color: var(--accent); }
+  pre { background: #f4f5f8; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0 12px; white-space: pre-wrap; word-break: break-word; }
+  pre code { background: none; border: 0; padding: 0; font-size: 12px; }
+  @media print { pre { padding: 8px 10px; } pre code { font-size: 9.6px; } }
+  code { font: 13px/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace; background: #f4f5f8; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  .subtitle { color: var(--muted); font-size: 16px; margin: 0; }
+  .cover { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 8px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .chapter-lead { color: var(--muted); margin-top: 0; }
+  .step { display: inline-block; background: var(--accent); color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .06em; padding: 3px 9px; border-radius: 4px; margin: 6px 0 4px; }
+  .path, .note, .warn, .ok { border-radius: 8px; padding: 12px 16px; margin: 12px 0 16px; }
+  .path { background: var(--path-bg); border: 1px solid var(--path-line); }
+  .note { background: var(--note-bg); border: 1px solid var(--note-line); }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+  .callout { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #d7263d; color: #fff; font-weight: 700; font-size: 13px; }
+  td.num { text-align: center; }
+  .ok { background: #ecf8f1; border: 1px solid #b7e2c8; }
+  .path b, .note b, .warn b, .ok b { margin-right: 4px; }
+  ol, ul { padding-left: 22px; margin: 8px 0 14px; }
+  li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th { background: var(--accent); color: #fff; text-align: left; font-weight: 600; }
+  th, td { border: 1px solid #d6d9e2; padding: 8px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfd; }
+  figure { margin: 14px 0 22px; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  figure.phone img { max-width: 300px; }
+  figure.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  figure.pair img { max-width: 100%; }
+  figcaption { color: var(--muted); font-style: italic; font-size: 13px; margin-top: 6px; grid-column: 1 / -1; }
+  .toc { background: var(--accent-soft); border-radius: 10px; padding: 16px 22px; margin: 22px 0; }
+  .toc ol { margin: 6px 0; }
+  .toc a { text-decoration: none; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #eef0f4; color: #3d4452; white-space: nowrap; }
+  .badge.live { background: #d9f7c9; color: #2d6a12; }
+  .badge.next { background: #d6f0ff; color: #0d5a85; }
+  .badge.warn { background: #ffe8c2; color: #8a5300; }
+  .kbd { font-weight: 600; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+  .footer { color: var(--muted); font-style: italic; font-size: 13px; margin-top: 40px; }
+  @media (max-width: 640px) { main { padding: 24px 16px 60px; } figure.pair { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+  @media print {
+    main { max-width: none; padding: 0; }
+    h2 { break-before: page; margin-top: 0; }
+    h2.keep { break-before: auto; }
+    figure, table, .path, .note, .warn, .ok { break-inside: avoid; }
+    .step-head { break-inside: avoid; }
+    body { font-size: 13.5px; }
+    figure img { max-height: 105mm; width: auto; }
+    figure.phone img { max-height: 120mm; }
+    figure.pair img { max-height: 95mm; width: auto; margin: 0 auto; }
+    h2 { font-size: 24px; }
+    h3 { margin-top: 24px; }
+    h3, h4, .step { break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  /* ---------- Presentation layout (screen only) ---------- */
+  :root { --side: 290px; --top: 56px; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top) + 16px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: #f6f4fa; }
+  .topbar { position: fixed; inset: 0 0 auto 0; height: var(--top); z-index: 30; display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #fff; border-bottom: 1px solid var(--line); }
+  .topbar .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .topbar .logo { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #7b3fb3, var(--accent)); color: #fff; display: grid; place-items: center; font-size: 15px; }
+  .topbar .crumb { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .topbar .crumb b { color: var(--accent); font-weight: 600; }
+  .topbar .spacer { flex: 1; }
+  .topbar .menu-btn { display: none; border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 38px; height: 38px; font-size: 18px; cursor: pointer; color: var(--ink); }
+  .topbar .top-link { font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+  .topbar .top-link:hover { color: var(--accent); border-color: var(--accent); }
+  .progress { position: fixed; top: var(--top); left: 0; height: 3px; width: 0; background: var(--accent); z-index: 31; }
+
+  .sidenav { position: fixed; top: var(--top); bottom: 0; left: 0; width: var(--side); overflow-y: auto; background: #fff; border-right: 1px solid var(--line); padding: 18px 12px 40px; z-index: 25; }
+  .sidenav .filter { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; margin-bottom: 14px; }
+  .sidenav .filter:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .sidenav ol { list-style: none; padding: 0; margin: 0; }
+  .sidenav .ch > a { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .sidenav .ch > a .n { flex: none; width: 24px; height: 24px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 12px; }
+  .sidenav .ch > a:hover { background: #f6f2fb; }
+  .sidenav .ch.active > a { background: var(--accent-soft); color: var(--accent); }
+  .sidenav .ch.active > a .n { background: var(--accent); color: #fff; }
+  .sidenav .subs { display: none; margin: 2px 0 8px 22px; border-left: 2px solid var(--line); }
+  .sidenav .ch.open .subs { display: block; }
+  .sidenav .subs a { display: block; padding: 5px 10px 5px 14px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: 13.5px; line-height: 1.35; }
+  .sidenav .subs a:hover { color: var(--ink); }
+  .sidenav .subs a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+  .sidenav .empty { color: var(--muted); font-size: 13px; padding: 6px 10px; display: none; }
+  .scrim { display: none; }
+
+  main { margin: calc(var(--top) + 28px) auto 60px; margin-left: calc(var(--side) + max(28px, (100vw - var(--side) - 920px) / 2)); max-width: 920px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 44px 48px 64px; box-shadow: 0 8px 30px rgba(43, 18, 74, .06); }
+  main > .toc { display: none; }
+
+  .cover { border: 0; padding: 36px 34px 30px; margin: -44px -48px 8px; border-radius: 16px 16px 0 0; color: #fff; background: radial-gradient(circle at 85% 0%, #9a5fd1 0, transparent 55%), linear-gradient(135deg, #3d1763, var(--accent)); }
+  .cover h1 { color: #fff; font-size: 38px; }
+  .cover .subtitle { color: #e7dcf4; }
+  .cover .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: #d9c6ef; margin: 0 0 10px; }
+  .widget-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+  .widget-cards a { display: block; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 14px; color: #fff; text-decoration: none; transition: background .15s, transform .15s; }
+  .widget-cards a:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
+  .widget-cards .wi { font-size: 22px; }
+  .widget-cards b { display: block; margin: 6px 0 2px; }
+  .widget-cards span { font-size: 13px; color: #e7dcf4; line-height: 1.4; display: block; }
+
+  .chapter-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 40px 0 8px; }
+  .chapter-nav a { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); background: #fff; }
+  .chapter-nav a:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(91, 42, 134, .1); }
+  .chapter-nav small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .chapter-nav .next { text-align: right; grid-column: 2; }
+  .to-top { position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 6px 18px rgba(91, 42, 134, .3); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+  figure img { cursor: zoom-in; }
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(20, 12, 30, .86); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
+  h2 { scroll-margin-top: calc(var(--top) + 16px); }
+
+  @media (max-width: 1000px) {
+    .topbar .menu-btn { display: inline-block; }
+    .sidenav { transform: translateX(-100%); transition: transform .2s; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+    body.nav-open .sidenav { transform: none; }
+    body.nav-open .scrim { display: block; position: fixed; inset: var(--top) 0 0 0; background: rgba(20,12,30,.35); z-index: 24; }
+    main { margin: calc(var(--top) + 16px) 16px 40px; max-width: none; padding: 32px 22px 48px; }
+    .cover { margin: -32px -22px 8px; padding: 28px 22px; }
+  }
+  @media (max-width: 640px) {
+    .widget-cards { grid-template-columns: 1fr; }
+    .chapter-nav { grid-template-columns: 1fr; } .chapter-nav .next { grid-column: 1; }
+    .topbar .top-link, .topbar .crumb { display: none; }
+    main { margin: calc(var(--top) + 10px) 8px 30px; padding: 24px 16px 40px; border-radius: 12px; }
+    .cover { margin: -24px -16px 8px; padding: 24px 16px; border-radius: 12px 12px 0 0; }
+    .cover h1 { font-size: 28px; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print {
+    @page { size: A4; margin: 16mm 15mm 16mm; }
+    body { background: #fff; }
+    .topbar, .progress, .sidenav, .scrim, .to-top, .lightbox, .chapter-nav { display: none !important; }
+    main { margin: 0; border: 0; border-radius: 0; box-shadow: none; padding: 0; max-width: none; }
+    figure img { cursor: default; }
+    a { color: var(--accent); }
+
+    /* Cover page: the same purple banner, widget cards and a contents card */
+    .cover { margin: 0 0 22px; padding: 30mm 12mm 14mm; border-radius: 14px; color: #fff; break-inside: avoid; }
+    .cover h1 { color: #fff; font-size: 40px; }
+    .cover .subtitle { color: #e7dcf4; font-size: 17px; }
+    .widget-cards { display: grid !important; grid-template-columns: repeat(3, 1fr); margin-top: 14mm; }
+    .widget-cards a { color: #fff; }
+    main > .toc { display: block; background: var(--accent-soft); border: 1px solid #e2d6f0; border-radius: 14px; padding: 18px 26px; break-inside: avoid; }
+    main > .toc b { color: var(--accent); font-size: 16px; }
+    main > .toc ol { font-size: 15px; line-height: 2; }
+    main > .toc a { color: var(--ink); }
+    h2.keep { break-before: page; }
+
+    /* Chapter headings as purple bands */
+    h2 { background: linear-gradient(135deg, #3d1763, var(--accent)); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; margin: 0 0 6px; }
+    .chapter-lead { margin-bottom: 14px; }
+    h3 { color: var(--accent); border-left: 4px solid var(--accent); padding-left: 10px; }
+    figure img { box-shadow: 0 2px 10px rgba(43, 18, 74, .10); }
+    tr, .callout, .badge { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the contents" aria-controls="sidenav" aria-expanded="false">☰</button>
+  <a class="brand" href="#top"><span class="logo">G</span>Growdhi AI</a>
+  <span class="crumb" id="crumb"></span>
+  <span class="spacer"></span>
+  <a class="top-link" href="#help">Troubleshooting</a>
+</header>
+<div class="progress" id="progress"></div>
+<aside class="sidenav" id="sidenav" aria-label="Contents">
+  <input class="filter" id="navFilter" type="search" placeholder="Filter sections…" aria-label="Filter sections">
+  <ol id="navList"></ol>
+  <p class="empty" id="navEmpty">No section matches.</p>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main id="top">
+
+<section class="cover">
+  <p class="eyebrow">Setup and User Guide</p>
+  <h1>Growdhi AI for Shopify</h1>
+  <p class="subtitle">AI Smart Search · ShopGenie AI Assistant · AI Product Slider</p>
+  <div class="widget-cards">
+    <a href="#search"><span class="wi">🔍</span><b>AI Smart Search</b><span>An AI search bar and results page in place of the theme's search.</span></a>
+    <a href="#chat"><span class="wi">💬</span><b>ShopGenie AI Assistant</b><span>An AI shopping chat on every page, at checkout and after the order.</span></a>
+    <a href="#slider"><span class="wi">🛍️</span><b>AI Product Slider</b><span>Recommendation sliders on the home page, product pages and cart page.</span></a>
+  </div>
+</section>
+
+<nav class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#search">AI Search Integration Guide</a></li>
+    <li><a href="#chat">AI ShopGenie Integration Guide</a></li>
+    <li><a href="#slider">AI Recommendation Engine Integration Guide</a></li>
+    <li><a href="#themes">Themes: new, older and changing themes</a></li>
+    <li><a href="#help">Troubleshooting and FAQ</a></li>
+    <li><a href="#ga4">Google Analytics 4 (GA4) Event Tracking</a></li>
+    <li><a href="#klaviyo">Klaviyo Integration</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="start" class="keep">1. Getting started</h2>
+
+<h3>Overview</h3>
+<p>Growdhi AI adds three AI widgets to a Shopify store. Each widget is set up and switched on by itself, from one app in the Shopify admin.</p>
+<table>
+  <tr><th style="width:24%">Widget</th><th>What shoppers get</th><th style="width:28%">Where it shows</th></tr>
+  <tr><td><b>AI Smart Search</b></td><td>An AI search bar in place of the theme's search: suggestions, brands, product previews, voice search, and an AI search results page with filters.</td><td>Store header (every page) and the search results page</td></tr>
+  <tr><td><b>ShopGenie AI Assistant</b></td><td>An AI shopping chat that answers questions, recommends products and adds them to the cart.</td><td>Every store page; on Shopify Plus also checkout and the thank-you page</td></tr>
+  <tr><td><b>AI Product Slider</b></td><td>Recommendation sliders: Recommended for you, Best sellers, Trending, New products, Similar products and more.</td><td>Home page and product pages</td></tr>
+</table>
+<p>The app can also add each new customer's Shopify ID to their Klaviyo profile: see <a href="#klaviyo">Klaviyo Integration</a>.</p>
+
+<h3>Before you start</h3>
+<p><b>For every widget:</b> the Growdhi AI app installed, a published Online Store theme, and an <b>API key and API base URL for each widget</b> you want to use. The Growdhi team gives you one pair per widget: search, ShopGenie and slider each have their own, and one widget's key doesn't work for another.</p>
+
+<h3>Step: Open the app</h3>
+<div class="path"><b>Path:</b> Shopify admin › Apps › <b>Growdhi AI</b></div>
+<p>The app opens on its <b>Dashboard</b>, the app's home page with one card per widget.</p>
+<figure>
+  <img src="images/01-open-app.png" alt="Growdhi AI in the Shopify admin's Apps menu, Dashboard with three widgets not connected">
+  <figcaption>Apps › Growdhi AI. On a new install every widget shows <b>Not connected</b> and asks for its API key.</figcaption>
+</figure>
+<div class="note"><b>Finding your way around.</b> The left menu under the app shows <b>Dashboard</b>, then the pages of widgets you've connected (AI Smart Search, ShopGenie AI Assistant, AI Product Slider, and Klaviyo once it's on); a new install shows only Dashboard. <b>Dashboard</b> at the top of any widget page also brings you back.</div>
+
+<h3 id="test-failed">If Test connection fails</h3>
+<p>This is the same for all three widgets. When the API key or base URL is wrong, the card shows a red <b>Connection failed</b> banner and <b>nothing is saved</b>. A widget that was already connected keeps its saved key and keeps working.</p>
+<figure>
+  <img src="images/07b-connection-failed.png" alt="ShopGenie card with a red Connection failed banner: API key was rejected. Check the API key and base URL, then test again. Nothing was saved.">
+  <figcaption>A wrong API key: <b>Connection failed</b>, with the reason first, then "Check the API key and base URL, then test again. Nothing was saved."</figcaption>
+</figure>
+<p>What to do:</p>
+<ol>
+  <li>Check you pasted the right widget's key. Search, ShopGenie and slider each have their own key, and one widget's key doesn't work for another.</li>
+  <li>Check the base URL for typos. It must start with <code>https://</code>; leave the filled-in URL unless the Growdhi team gave you another.</li>
+  <li>Click <b>Test connection</b> (or <b>Test and save</b>) again.</li>
+  <li>Still failing? Send the message on the banner to the Growdhi team.</li>
+</ol>
+<div class="note"><b>Connected before, failing now?</b> Each time the app opens it tests connected widgets again. If a key stops working, the card shows <b>Connection failed</b> with <b>Test again</b>; the widget keeps its settings meanwhile.</div>
+
+<!-- ============================================================ -->
+<h2 id="search">2. AI Search Integration Guide</h2>
+<p class="chapter-lead">Growdhi AI Search: the theme's header search and search results page, replaced by AI search.</p>
+
+<h3>Overview</h3>
+<p><b>AI Smart Search</b> understands what shoppers mean instead of matching exact words. As they type it shows smart suggestions, brands and matching products, and pressing Enter opens an AI results page with filters. The app puts the search bar exactly where your theme's search was, on desktop and on phones, so you don't add any placeholder code.</p>
+<p><b>Prerequisites:</b> the AI Smart Search API key and API base URL from the Growdhi team.</p>
+
+<h3>Step 1: Connect your Growdhi account</h3>
+<div class="path"><b>Path:</b> Growdhi AI › Dashboard › <b>AI Smart Search</b> card</div>
+<ol>
+  <li>Paste the <b>API key</b> into the field (use the eye icon to check it).</li>
+  <li>Check the <b>API base URL</b>. It's filled in for you; only change it if the Growdhi team asks.</li>
+  <li>Click <b>Test connection</b>.</li>
+</ol>
+<figure>
+  <img src="images/02-search-connect.png" alt="AI Smart Search card with API key, API base URL and Test connection">
+  <figcaption>Paste the key, check the base URL and click Test connection. The key is saved only when the test passes.</figcaption>
+</figure>
+<div class="note"><b>Only a passing test is saved.</b> If the key or URL is wrong you see a red banner with the reason, and nothing is saved. Once it passes, the card shows <b>Connected</b> with the last four characters of the key, and <b>Edit</b> to change them later. See <a href="#test-failed">If Test connection fails</a>.</div>
+
+<h3>Step 2: Turn on the search in your theme</h3>
+<div class="path"><b>Path:</b> Dashboard › AI Smart Search › step 2 › <b>Turn on in theme</b></div>
+<ol>
+  <li>Click <b>Turn on in theme</b>. The theme editor opens in a new tab on <b>App embeds</b>, with <b>Growdhi AI search</b> already switched on.</li>
+  <li>Click <b>Save</b> at the top right of the theme editor. The search bar shows in the editor's preview right away.</li>
+  <li>Come back to the app tab. The step ticks itself (or click <b>Check again</b>).</li>
+  <li>Switch AI Smart Search <b>on</b> with its switch. The badge turns <span class="badge live">Live</span>.</li>
+</ol>
+<figure>
+  <img src="images/04-search-theme-editor-embed.png" alt="Theme editor, App embeds, Growdhi AI search switched on, Save button">
+  <figcaption>Theme editor › App embeds: <b>Growdhi AI search</b> is switched on. Click <b>Save</b>; the preview already shows the AI search bar in the header.</figcaption>
+</figure>
+<figure>
+  <img src="images/05-search-live.png" alt="Dashboard: AI Smart Search Live with both steps done and the switch on">
+  <figcaption>Both steps done: Connected, app embed on and switched on. The card shows <b>Live</b>, with <b>Configure</b> and the switch.</figcaption>
+</figure>
+
+<h3>Step 3: Review the AI Smart Search page (optional)</h3>
+<div class="path"><b>Path:</b> Growdhi AI › <b>AI Smart Search</b> (left menu), or <b>Configure</b> on the card</div>
+<p>Search works without any further settings. The page lets you fine-tune it and shows its status.</p>
+<figure>
+  <img src="images/06-search-page.png" alt="AI Smart Search page with setup card, Theme search design, Search page tab title, Status and Header search">
+  <figcaption>The AI Smart Search page: (1) setup card, (2) Theme search design, (3) Search page tab title, and on the right (4) the Status panel and (5) Header search.</figcaption>
+</figure>
+<table>
+  <tr><th style="width:6%">#</th><th style="width:26%">Section</th><th>What it's for</th></tr>
+  <tr><td class="num"><span class="callout">1</span></td><td><b>Setup card</b></td><td>Status, Connected (<b>Edit</b> the key and URL), the app embed and the on/off switch. <b>Preview store</b> opens your storefront.</td></tr>
+  <tr><td class="num"><span class="callout">2</span></td><td><b>Theme search design</b></td><td>Match the search bar's height, border, corners and background to your theme's own search box.</td></tr>
+  <tr><td class="num"><span class="callout">3</span></td><td><b>Search page tab title</b></td><td>Optional: a small snippet that shows the search words in the browser tab on the results page. <b>Show steps</b> opens the snippet, Copy buttons and an <b>Edit theme code</b> link. <span class="badge live">Added</span> when it's in your theme. See <b>Search page tab title</b> below.</td></tr>
+  <tr><td class="num"><span class="callout">4</span></td><td><b>Status</b> (right)</td><td><span class="badge live">All set</span> or what needs attention: published theme (with its original name, version and type), app embed, search widget, header search, theme search design and search tab title, plus <b>Open theme editor</b>.</td></tr>
+  <tr><td class="num"><span class="callout">5</span></td><td><b>Header search</b> (right)</td><td><b>Automatic</b> by default. Only for custom themes where the AI search doesn't take the place of the theme's search. See <a href="#header-search"><b>Step 5</b></a> below.</td></tr>
+</table>
+
+<h4 id="search-tab-title">Search page tab title (optional)</h4>
+<div class="path"><b>Path:</b> Growdhi AI › AI Smart Search › <b>Search page tab title</b> › <b>Show steps</b></div>
+<p>On the search results page, the browser tab shows your theme's own title. The number is Shopify's own count, not the AI search results, so Growdhi changes the title, but only once the page has loaded, so the theme's title can show for a moment first. Add this small piece of code to your theme once and the tab shows <b>Search: "shirt"</b> straight away.</p>
+<p>The code only works while AI Smart Search is on. When it's off, your theme's own title shows as before. It's optional: search works the same without it.</p>
+<figure>
+  <img src="images/06h-search-tab-title.png" alt="Search page tab title section opened, with Edit theme code, the snippet, the title line and Check again">
+  <figcaption>Search page tab title, opened with <b>Show steps</b>: (1) Edit theme code, (2) the snippet with <b>Copy code</b>, (3) the title line with <b>Copy code</b>, (4) Check again. The badge at the top right says <b>Not added</b> until the code is in your live theme.</figcaption>
+</figure>
+<h4>How to add it</h4>
+<ol>
+  <li>On the AI Smart Search page, find <b>Search page tab title</b> and click <b>Show steps</b>.</li>
+  <li>Click <b>Edit theme code</b>. Your live theme's code editor opens in a new tab, on the file that holds the <code>&lt;title&gt;</code> tag (usually <code>layout/theme.liquid</code>; some themes, such as Horizon, keep it in <code>snippets/meta-tags.liquid</code>). The app shows the file name in step 1.</li>
+  <li>In the code editor, press <b>Ctrl + F</b> (Mac: <b>Cmd + F</b>) and search for <code>&lt;title</code>.</li>
+  <li>In the app, click the first <b>Copy code</b> (the snippet). In the code editor, click at the start of the <code>&lt;title&gt;</code> line, press <b>Enter</b> to make an empty line above it, and paste the snippet there.</li>
+  <li>Inside <code>&lt;title&gt;</code>, replace the <b>first</b> <code>{{ page_title }}</code> with <code>{{ growdhi_title }}</code> (the second <b>Copy code</b>). Leave any other <code>page_title</code> in the lines below as it is.</li>
+  <li>Click <b>Save</b> in the code editor.</li>
+  <li>Back in the app, click <b>Check again</b>. The badge changes to <span class="badge live">Added</span> and the Status panel's <b>Search tab title</b> row says Added.</li>
+  <li>Search for something on your store. The tab shows <b>Search: "your words"</b>.</li>
+</ol>
+<p><b>The code to paste</b> on the line just above <code>&lt;title&gt;</code> (step 4). It's the same code as the app's first <b>Copy code</b>:</p>
+<pre><code>{%- liquid
+  comment
+    Growdhi AI search: while Growdhi search is on, the search page's tab shows just the search
+    words until Growdhi's results load. Otherwise your theme's own title is used.
+    If you uninstall Growdhi, remove this and change {{ growdhi_title }} back to {{ page_title }}.
+  endcomment
+  assign growdhi_title = page_title
+  if template.name == 'search' and search.performed and shop.metafields.growdhi.search_active.value == true
+    assign escaped_terms = search.terms | escape
+    assign growdhi_title = 'Search: "' | append: escaped_terms | append: '"'
+  endif
+-%}</code></pre>
+<p><b>The title line</b>: inside <code>&lt;title&gt;</code>, replace the first <code>{{ page_title }}</code> with (step 5):</p>
+<pre><code>{{ growdhi_title }}</code></pre>
+<p>This is how the title looks in Dawn's <code>layout/theme.liquid</code>, before and after:</p>
+<p><b>Before</b></p>
+<pre><code>&lt;title&gt;
+  {{ page_title }}
+  {%- if current_tags %} &amp;ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+  {%- if current_page != 1 %} &amp;ndash; Page {{ current_page }}{% endif -%}
+  {%- unless page_title contains shop.name %} &amp;ndash; {{ shop.name }}{% endunless -%}
+&lt;/title&gt;</code></pre>
+<p><b>After</b>: the snippet above <code>&lt;title&gt;</code>, and <code>{{ growdhi_title }}</code> in place of the first <code>{{ page_title }}</code></p>
+<pre><code>{%- liquid
+  comment
+    Growdhi AI search: while Growdhi search is on, the search page's tab shows just the search
+    words until Growdhi's results load. Otherwise your theme's own title is used.
+    If you uninstall Growdhi, remove this and change {{ growdhi_title }} back to {{ page_title }}.
+  endcomment
+  assign growdhi_title = page_title
+  if template.name == 'search' and search.performed and shop.metafields.growdhi.search_active.value == true
+    assign escaped_terms = search.terms | escape
+    assign growdhi_title = 'Search: "' | append: escaped_terms | append: '"'
+  endif
+-%}
+&lt;title&gt;
+  <b>{{ growdhi_title }}</b>
+  {%- if current_tags %} &amp;ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+  {%- if current_page != 1 %} &amp;ndash; Page {{ current_page }}{% endif -%}
+  {%- unless page_title contains shop.name %} &amp;ndash; {{ shop.name }}{% endunless -%}
+&lt;/title&gt;</code></pre>
+
+<h3 id="search-design">Step 4: Match the search bar to your theme (Theme search design)</h3>
+<div class="path"><b>Path:</b> Growdhi AI › AI Smart Search › <b>Theme search design</b> (click <b>Edit</b> if the section is closed)</div>
+<p>By default the AI search bar has Growdhi's own shape. <b>Theme search design</b> lets you give it the same <b>height</b>, <b>border width</b>, <b>corners</b> and <b>background colour</b> as your live theme's search box, so it looks like part of your header. The app measures your theme's own search box on your store and shows its values under each field ("Your theme: …"); with nothing saved yet, the fields are already filled in with them.</p>
+<figure>
+  <img src="images/06c-search-theme-design.png" alt="Theme search design section with numbered fields, preview and buttons">
+  <figcaption>Theme search design: (1) Height, (2) Border width, (3) Corner radius, (4) Background colour, (5) live Preview, (6) Preview on your store, (7) on/off switch, (8) Use my theme's values, (9) Save search design.</figcaption>
+</figure>
+<table>
+  <tr><th style="width:6%">#</th><th style="width:24%">Field or button</th><th>What it does</th></tr>
+  <tr><td>1</td><td><b>Height</b></td><td>The search bar's height, <b>24 to 80 px</b>. "Your theme: 46px on desktop, 45px on mobile" is your theme's own search box. Blank keeps Growdhi's height.</td></tr>
+  <tr><td>2</td><td><b>Border width</b></td><td>The border's thickness, <b>0 to 6 px</b> (0 = no border). The border <i>colour</i> stays the one in your Growdhi widget settings.</td></tr>
+  <tr><td>3</td><td><b>Corner radius</b></td><td>How rounded the corners are, <b>0 to 40 px</b>: 0 is square, <b>40 is fully rounded</b> (pill shape).</td></tr>
+  <tr><td>4</td><td><b>Background colour</b></td><td>The bar's fill colour, as a hex code like <code>#F8F9F8</code> or picked with the colour picker. The bar's text stays dark, so avoid dark colours (the app warns you).</td></tr>
+  <tr><td>5</td><td><b>Preview</b></td><td>A mock search bar that changes as you type, so you see the shape at once. <span class="badge warn">Not saved yet</span> means there are changes nobody else sees yet.</td></tr>
+  <tr><td>6</td><td><b>Preview on your store</b></td><td>Opens your store in a new tab with these values, <b>in that tab only</b>, so you can check them in your real header before saving. The tab shows "Search design preview (not saved)" with <b>End preview</b>.</td></tr>
+  <tr><td>7</td><td><b>Switch</b></td><td>Turns your design on or off for shoppers. Off: the bar keeps Growdhi's own shape. Changing a value turns it on.</td></tr>
+  <tr><td>8</td><td><b>Use my theme's values</b></td><td>Fills every field again with your theme's measured values (desktop first). <b>Clear values</b> empties them all.</td></tr>
+  <tr><td>9</td><td><b>Save search design</b></td><td>Applies the design for every shopper. The page's <b>Save</b> at the top saves it too.</td></tr>
+</table>
+<h4>How to set it up</h4>
+<ol>
+  <li>Look at the <b>"Your theme: …"</b> line under each field. If the fields are empty and say "Not read from your theme yet", open your store once in a browser (desktop and phone), come back and reload this page.</li>
+  <li>Keep your theme's values, or adjust them. For example, set <b>Corner radius</b> to 40 for a pill-shaped bar, or 0 for square corners. Watch the <b>Preview</b> card.</li>
+  <li>Click <b>Preview on your store</b>. Your store opens in a new tab with the new design, on every page you visit in that tab.</li>
+  <li>Check the header on desktop, then make the window narrow (or open the same link on your phone) to check the mobile bar. <b>The same values apply on desktop and on phones</b>, so if your theme's desktop and mobile boxes differ (for example corners 40 px on desktop and 6 px on mobile), pick the value that looks right on both.</li>
+  <li>Not right? Go back to the app tab, change the values, and click <b>Preview on your store</b> again. When you're done, click <b>End preview</b> in the store tab.</li>
+  <li>Happy with it? Make sure the switch is <b>on</b> and click <b>Save search design</b>. Shoppers see the new design straight away.</li>
+</ol>
+<figure>
+  <img src="images/06d-search-design-preview.png" alt="Store opened from Preview on your store, with the preview badge">
+  <figcaption>Preview on your store: the search bar with your theme's values, and "Search design preview (not saved) · End preview" at the bottom left. Only this tab shows it.</figcaption>
+</figure>
+<figure>
+  <img src="images/06e-search-design-before-after.png" alt="Before and after: Growdhi's default bar and the bar with the theme's values">
+  <figcaption>Before: Growdhi's default search bar. After: the preview with the theme's values (46 px high, no border, 40 px corners, #F8F9F8).</figcaption>
+</figure>
+<div class="note"><b>Good to know:</b> leave a field blank to keep Growdhi's own value for it. Colours of the text, placeholder, border and icons, and the font, come from your Growdhi widget settings, not from this section. A password-protected store asks for the password first; enter it and click Preview on your store again.</div>
+
+<h3 id="header-search">Step 5: Header search (only if the AI search doesn't replace your theme's search)</h3>
+<div class="path"><b>Path:</b> Growdhi AI › AI Smart Search › right column › <b>Header search</b> › <b>Edit</b></div>
+<p><b>Header search</b> is set to <b>Automatic</b>, and on most themes you never touch it: the app finds your theme's search bar on desktop and its search icon on phones, and puts the AI search there. Some <b>custom themes</b> build their header in a way the app can't recognise. You'll notice one of these:</p>
+<ul>
+  <li>the theme's own search is still showing, next to or instead of the AI search;</li>
+  <li>the AI search shows on desktop but not on phones (or the other way round);</li>
+  <li>tapping the search icon on a phone opens nothing.</li>
+</ul>
+<p>Then you tell the app which elements are your theme's search, with a CSS selector: <code>#</code> plus the element's <b>id</b>, or <code>.</code> plus its <b>class</b>.</p>
+<div class="warn"><b>Always enter both: the desktop search and the mobile search,</b> separated by a comma. Most themes use one element for the desktop search bar and a different one for the phone's search icon. The app only replaces the elements you enter, so:
+<table style="margin:10px 0 2px">
+  <tr><th style="width:38%">You enter</th><th style="width:31%">Desktop</th><th>Phones</th></tr>
+  <tr><td>Desktop only: <code>#search-desktop</code></td><td>AI search ✓</td><td>✗ Theme's search stays, no AI search</td></tr>
+  <tr><td>Mobile only: <code>#search-mobile</code></td><td>✗ Theme's search stays</td><td>AI search ✓</td></tr>
+  <tr><td><b>Both:</b> <code>#search-desktop, #search-mobile</code></td><td>AI search ✓</td><td>AI search ✓</td></tr>
+</table></div>
+
+<h4>Find your theme's desktop search (Google Chrome)</h4>
+<ol>
+  <li>Open your store on a computer.</li>
+  <li>Right-click the theme's search bar in the header and choose <b>Inspect</b>.</li>
+  <li>In the panel that opens, move up from the highlighted line to the element that wraps the whole search bar (the page highlights it as you hover). Note its <code>id="…"</code>, or a <code>class="…"</code> name that only the search uses.</li>
+  <li>Write it as a selector: id <code>search-desktop</code> → <code>#search-desktop</code>; class <code>header__search-bar</code> → <code>.header__search-bar</code>.</li>
+</ol>
+<figure>
+  <img src="images/06f-find-id-desktop.png" alt="Inspect on desktop: the theme's search bar is div.header__search-bar">
+  <figcaption>Desktop: Inspect shows the theme's search bar is <code>div.header__search-bar</code>, so its selector is <code>.header__search-bar</code>.</figcaption>
+</figure>
+
+<h4>Find your theme's mobile search</h4>
+<ol>
+  <li>With the Inspect panel open, press <b>Ctrl + Shift + M</b> (Mac: <b>Cmd + Shift + M</b>) to turn on the device toolbar, pick a phone such as iPhone 13, and reload the page.</li>
+  <li>Right-click the <b>search icon</b> in the phone header and choose <b>Inspect</b>.</li>
+  <li>Note the id or class of the element that wraps the icon, the same way as for desktop.</li>
+</ol>
+<figure class="phone">
+  <img src="images/06g-find-id-mobile.png" alt="Inspect on a phone: the search icon is details-modal.header__search">
+  <figcaption>Phone: the search icon is <code>details-modal.header__search</code>.</figcaption>
+</figure>
+
+<h4>Enter both in the app</h4>
+<ol>
+  <li>On the AI Smart Search page, in <b>Header search</b> (right column), click <b>Edit</b>.</li>
+  <li>In <b>Header search element</b>, enter the desktop selector, a comma, and the mobile selector, for example <code>#search-desktop, #search-mobile</code>.</li>
+  <li>Click <b>Save</b> at the top right of the page.</li>
+  <li>Open your store on desktop and on a phone (or with the device toolbar) and check that the AI search shows on both, and the theme's search is gone. The Status panel now shows Header search as <b>Custom</b>.</li>
+</ol>
+<figure>
+  <img src="images/06b-search-header-search.png" alt="Header search opened with both selectors entered and the page Save button">
+  <figcaption>Header search: (1) the desktop and mobile selectors, separated by a comma, then (2) <b>Save</b> at the top of the page.</figcaption>
+</figure>
+<table>
+  <tr><th style="width:26%">Theme example</th><th style="width:22%">Desktop search</th><th style="width:22%">Mobile search</th><th>Enter in Header search</th></tr>
+  <tr><td>Custom theme with its own search bar and mobile search button</td><td><code>#search-desktop</code></td><td><code>#search-mobile</code></td><td><code>#search-desktop, #search-mobile</code></td></tr>
+  <tr><td>Dawn-style theme (classes, no ids)</td><td><code>.header__search-bar</code></td><td><code>details-modal.header__search</code></td><td><code>.header__search-bar, details-modal.header__search</code></td></tr>
+</table>
+<h4>Using a class instead of an id</h4>
+<p>Many themes give their search no <code>id</code>, only classes. Header search accepts any CSS selector, so a class works the same way as an id: write a dot and the class name. You can also combine the tag and the class, or use two classes, to point at exactly one element.</p>
+<table>
+  <tr><th style="width:36%">What Inspect shows</th><th style="width:30%">Selector to enter</th><th>Meaning</th></tr>
+  <tr><td><code>&lt;div class="header__search-bar"&gt;</code></td><td><code>.header__search-bar</code></td><td>Any element with this class</td></tr>
+  <tr><td><code>&lt;details-modal class="header__search"&gt;</code></td><td><code>details-modal.header__search</code></td><td>A <code>details-modal</code> tag with this class</td></tr>
+  <tr><td><code>&lt;button class="icon search-toggle"&gt;</code></td><td><code>.search-toggle</code> or <code>button.search-toggle</code></td><td>Use one class that only the search uses</td></tr>
+  <tr><td><code>&lt;div class="search desktop-only"&gt;</code></td><td><code>.search.desktop-only</code></td><td>Both classes on the same element (no space between them)</td></tr>
+  <tr><td><code>&lt;div class="search"&gt;</code> inside <code>&lt;header&gt;</code></td><td><code>header .search</code></td><td>Only the <code>.search</code> inside the header (with a space)</td></tr>
+</table>
+
+<h3>Result: what shoppers see</h3>
+<p>The AI search bar sits where your theme's search was. Shoppers click it and type naturally; suggestions, brands and matching products appear as they type.</p>
+<figure>
+  <img src="images/20-store-search-bar.png" alt="Storefront header with the Growdhi AI search bar">
+  <figcaption>Desktop: the AI search bar in the header, with animated placeholder examples and a microphone for voice search.</figcaption>
+</figure>
+<figure>
+  <img src="images/21-store-search-typing.png" alt="Typing jacket shows suggestions, brands and products">
+  <figcaption>Typing <i>"jacket"</i>: suggestions (Synthetic, Soft Shell, Down jackets…), brands and matching products, each with brand and SKU.</figcaption>
+</figure>
+<figure>
+  <img src="images/22-store-search-results.png" alt="AI search results page with filters">
+  <figcaption>Pressing Enter opens the AI results page: an explanation of the results, filters for category, brand and price, sorting, and product cards with Add to Cart.</figcaption>
+</figure>
+<figure class="pair">
+  <img src="images/23-store-search-mobile.png" alt="Phone: search icon in the header">
+  <img src="images/23b-store-search-mobile-open.png" alt="Phone: AI search panel open">
+  <figcaption>Phones: a search icon where the theme had one (left); tapping it opens the AI search with history, popular searches and featured products (right). On the results page, filters open in a drawer.</figcaption>
+</figure>
+
+<h3>Troubleshooting</h3>
+<table>
+  <tr><th style="width:30%">Issue</th><th style="width:30%">Likely cause</th><th>Fix</th></tr>
+  <tr><td>The search bar doesn't appear</td><td>App embed off in the live theme, or the widget switched off</td><td>Dashboard badge: <b>Embed off in theme</b> → Turn on in theme, then Save. <b>Off</b> → switch it on.</td></tr>
+  <tr><td>The theme's own search still shows next to the AI bar</td><td>A custom theme header the app can't recognise</td><td><a href="#header-search">Step 5: Header search</a> › Edit: enter the desktop <b>and</b> mobile selectors, comma separated, and Save.</td></tr>
+  <tr><td>AI search works on desktop but not on phones (or the reverse)</td><td>Header search has only one of the two selectors</td><td>Add the missing one: <code>desktop-selector, mobile-selector</code>, then Save.</td></tr>
+  <tr><td>Test connection fails</td><td>Wrong key or base URL</td><td>Read the message on the red <b>Connection failed</b> banner and see <a href="#test-failed">If Test connection fails</a>.</td></tr>
+  <tr><td>"Another search app is active" banner</td><td>Another search app's embed is on (Boost, Searchanise…)</td><td>Switch that app's embed off in the theme editor.</td></tr>
+  <tr><td>The design looked right in the preview but not for shoppers</td><td>Not saved, or the switch is off</td><td>Switch Theme search design on and click Save search design.</td></tr>
+</table>
+
+<h3>FAQ</h3>
+<p><b>Do I add a container or script to the theme?</b> No. The app finds the theme's search and puts the AI search there by itself.</p>
+<p><b>Does it work on phones?</b> Yes. The app uses whatever search the theme shows at each screen size: the bar on desktop, the search icon on phones.</p>
+<p><b>Where do the colours, font and placeholder text come from?</b> From your widget settings in Growdhi. Only the bar's height, border width, corners and background are set in the app (Theme search design).</p>
+
+<!-- ============================================================ -->
+<h2 id="chat">3. AI ShopGenie Integration Guide</h2>
+<p class="chapter-lead">Growdhi ShopGenie: the AI shopping chat on every page, at checkout (Plus) and after the order.</p>
+
+<h3>Overview</h3>
+<p><b>ShopGenie</b> is a conversational shopping assistant. It greets shoppers with suggestions, answers questions like <i>"hiking jackets under $200"</i> with product cards, and adds products to the cart; the theme's cart count and cart drawer update straight away. On Shopify Plus the chat also opens on the checkout page and on the thank-you page after the order.</p>
+<p><b>Prerequisites:</b> the ShopGenie API key and API base URL from the Growdhi team.</p>
+<div class="note" id="chat-everywhere"><b>Good to know, everywhere the chat shows</b> (store pages, checkout and the thank-you page):
+  <ul>
+    <li><b>Stuck in one spot:</b> the chat always appears in the bottom right corner. It can't be moved.</li>
+    <li><b>One chat at a time:</b> don't run another chat app alongside ShopGenie. On checkout and the thank-you page Shopify allows only one chat app, so ShopGenie doesn't show there while another is active. On store pages both would sit in the same corner and cover each other, so switch the other app's chat off.</li>
+  </ul>
+</div>
+
+<h3>Step 1: Connect your Growdhi account</h3>
+<div class="path"><b>Path:</b> Growdhi AI › Dashboard › <b>ShopGenie AI Assistant</b> card</div>
+<ol>
+  <li>Paste the ShopGenie <b>API key</b>.</li>
+  <li>Check the <b>API base URL</b> (filled in for you).</li>
+  <li>Click <b>Test connection</b>. The key is saved when the test passes; if it fails, see <a href="#test-failed">If Test connection fails</a>.</li>
+</ol>
+<figure>
+  <img src="images/07-chat-connect.png" alt="ShopGenie card: 1 API key, 2 API base URL, 3 Test connection">
+  <figcaption>The ShopGenie card: (1) API key, (2) API base URL, (3) Test connection. The AI Product Slider card below works the same way.</figcaption>
+</figure>
+
+<h3>Step 2: Turn on the chat in your theme</h3>
+<div class="path"><b>Path:</b> Dashboard › ShopGenie AI Assistant › step 2 › <b>Turn on in theme</b></div>
+<figure>
+  <img src="images/08-chat-step2-turn-on-in-theme.png" alt="Step 2 with Turn on in theme and Check again">
+  <figcaption>After connecting, step 2 is next: the app embed <b>Growdhi ShopGenie chat</b> is <b>Off</b>. Click <b>Turn on in theme</b>.</figcaption>
+</figure>
+<ol>
+  <li>The theme editor opens on <b>App embeds</b> with <b>Growdhi ShopGenie chat</b> switched on. Click <b>Save</b>.</li>
+  <li>Come back to the app tab and switch ShopGenie <b>on</b>.</li>
+</ol>
+<figure>
+  <img src="images/09-chat-theme-editor-embed.png" alt="Theme editor: Growdhi ShopGenie chat switched on, Save, and the ShopGenie launcher on the home page">
+  <figcaption>Theme editor › App embeds on the Home page: (1) <b>Growdhi ShopGenie chat</b> switched on, (2) <b>Save</b>, (3) the ShopGenie chat launcher now shows at the bottom right of the store.</figcaption>
+</figure>
+<figure>
+  <img src="images/08b-chat-switched-on.png" alt="ShopGenie card with Live badge, step 2 App embed on and switched on, and the switch on">
+  <figcaption>Back in the app with ShopGenie active: (1) the card shows <b>Live</b>, (2) step 2 reads <b>App embed on and switched on</b>, (3) the switch is <b>on</b>.</figcaption>
+</figure>
+
+<h3 id="chat-checkout">Step 3: Add ShopGenie to checkout and the thank-you page</h3>
+<div class="path"><b>Path:</b> Dashboard › ShopGenie AI Assistant › step 3 › <b>Checkout editor</b> (or Shopify admin › Settings › Checkout › <b>Customize</b>)</div>
+<p>Checkout and the thank-you page are Shopify's own pages, so ShopGenie is added there in the checkout editor. What you can add depends on your Shopify plan:</p>
+<table>
+  <tr><th style="width:18%">Your plan</th><th style="width:24%">You add</th><th style="width:29%">Checkout page</th><th>Thank-you page</th></tr>
+  <tr><td><b>Shopify Plus</b></td><td><b>ShopGenie chat</b> on both pages</td><td>The full ShopGenie chat, with the conversation from the store. Products can be added to the order.</td><td>The same chat after the order. It asks how the assistant helped.</td></tr>
+  <tr><td><b>Other plans</b></td><td><b>ShopGenie feedback</b> on the thank-you page</td><td>Nothing: Shopify allows chat on checkout for Plus stores only.</td><td>A small feedback card (no chat) that asks how the assistant helped.</td></tr>
+</table>
+<p>Both are added the same way: checkout editor › <b>Apps</b> › the <b>+</b> next to the block, then <b>Save</b>.</p>
+
+<h4>Shopify Plus: ShopGenie chat on checkout and the thank-you page</h4>
+<p><b>What buyers get:</b> the ShopGenie launcher at the bottom right of the <b>checkout page</b> and the <b>thank-you page</b>. It opens the same chat as on your store, with the earlier conversation. At checkout, buyers can ask questions and add recommended products to the order; after the order, the chat asks "How was your experience with the assistant?".</p>
+<p><b>Add it to the Checkout page:</b></p>
+<ol>
+  <li>Open the checkout editor (the page at the top shows <b>Checkout</b>) and click <b>Apps</b>.</li>
+  <li>Under <b>growdhi-ai-extension</b>, click the <b>+</b> next to <b>ShopGenie chat</b>.</li>
+  <li>Click <b>Save</b>.</li>
+</ol>
+<figure>
+  <img src="images/12-chat-checkout-editor.png" alt="Checkout editor, Checkout page, Apps, growdhi-ai-extension with ShopGenie chat">
+  <figcaption>Checkout editor on the <b>Checkout</b> page: <b>Apps</b> (top left) and, under <b>growdhi-ai-extension</b>, <b>ShopGenie chat</b> with its <b>+</b>.</figcaption>
+</figure>
+<figure>
+  <img src="images/31-checkout-chat.png" alt="ShopGenie chat open on the checkout page with product cards">
+  <figcaption>What buyers see at checkout: ShopGenie at the bottom right, with product cards and <b>Add to Cart</b>.</figcaption>
+</figure>
+<p><b>Add it to the Thank you page:</b></p>
+<ol>
+  <li>In the checkout editor, click <b>Apps</b> (1) and switch the page at the top from <b>Checkout</b> to <b>Thank you</b> (2).</li>
+  <li>Click the <b>+</b> next to <b>ShopGenie chat</b> (3) and choose <b>Thank you</b>.</li>
+  <li>Click <b>Save</b>. The chat shows at the bottom right (4).</li>
+</ol>
+<figure>
+  <img src="images/43-thankyou-chat-plus.png" alt="Checkout editor on the Thank you page with ShopGenie chat open">
+  <figcaption>Thank you page: (1) <b>Apps</b>, (2) the <b>Thank you</b> page, (3) <b>ShopGenie chat</b>, (4) the chat after the order, asking how the assistant helped.</figcaption>
+</figure>
+<div class="note"><b>Add it to both pages.</b> Each page is added and saved on its own; the Dashboard step ticks once the chat has been seen on both.</div>
+
+<div style="break-inside: avoid">
+<h4 id="checkout-chat-limits">Limits of the chat on checkout and the thank-you page</h4>
+<p>On checkout and the thank-you page, ShopGenie runs inside Shopify's own chat window. Shopify sets these rules, and neither the app nor Growdhi can change them:</p>
+<table>
+  <tr><th style="width:26%">Limit</th><th>What it means</th></tr>
+  <tr><td><b>No microphone (voice input)</b></td><td>Voice input doesn't work in the chat on the checkout page or the thank-you page, so the microphone button is hidden there and buyers type their questions. Shopify's chat window doesn't allow the microphone (the <code>allow="microphone"</code> permission is missing from the frame Shopify creates), and apps can't add it. Shopify Support has confirmed this and logged a feature request; there is no release date yet. Voice input still works in the chat on your store pages.</td></tr>
+  <tr><td><b>Hides itself on phones</b></td><td>On mobile, the chat icon may not show: Shopify hides the chat automatically when it would cover something important, such as the checkout button.</td></tr>
+  <tr><td><b>Plus stores only (at checkout)</b></td><td>If the store isn't on Shopify Plus, the chat isn't shown at checkout; it can only show on the thank-you page after the order is placed. (With Growdhi, other plans use the <a href="#thank-you-block">ShopGenie feedback card</a> there.)</td></tr>
+  <tr><td><b>App Store apps only</b></td><td>Only apps listed on the Shopify App Store can use the checkout chat.</td></tr>
+</table>
+<p>Also see <a href="#chat-everywhere">Good to know, everywhere the chat shows</a>: the chat stays in the bottom right corner, and only one chat app can be active.</p>
+</div>
+
+<h4 id="thank-you-block">Other plans: ShopGenie feedback card</h4>
+<p><b>What buyers get:</b> a small card under "Thank you" with your ShopGenie name, avatar and one question: thumbs, stars or a 1 to 10 score, as set in Growdhi.</p>
+<div class="warn"><b>Add only ShopGenie feedback.</b> On plans other than Shopify Plus the ShopGenie chat doesn't show on the checkout page or the thank-you page, so don't add <b>ShopGenie chat</b>.</div>
+<ol>
+  <li>In Growdhi, turn on <b>purchase feedback</b> (show after purchase) and pick its format.</li>
+  <li>Open the checkout editor and click <b>Apps</b> (1). Switch the page at the top from <b>Checkout</b> to <b>Thank you</b> (2).</li>
+  <li>Click the <b>+</b> next to <b>ShopGenie feedback</b> (3) and choose <b>Thank you</b> (4).</li>
+  <li>Click <b>Save</b>.</li>
+</ol>
+<figure>
+  <img src="images/40-thankyou-add-feedback.png" alt="Checkout editor on the Thank you page: Apps, ShopGenie feedback, Add to Thank you">
+  <figcaption>Other plans: (1) <b>Apps</b>, (2) the <b>Thank you</b> page, (3) the <b>+</b> next to <b>ShopGenie feedback</b> only, (4) <b>Add to › Thank you</b>.</figcaption>
+</figure>
+<figure>
+  <img src="images/42-thankyou-feedback-card.png" style="max-width:360px" alt="ShopGenie feedback card on the thank-you page with five stars">
+  <figcaption>What buyers see: the feedback card, here with stars.</figcaption>
+</figure>
+<div class="note"><b>Good to know:</b> the step on the Dashboard ticks itself the next time the page loads with ShopGenie, or click <b>I've added it</b>. If the block shows a warning in the editor, ShopGenie or purchase feedback isn't on yet; you can still Save.</div>
+
+<figure>
+  <img src="images/10-chat-steps-done.png" alt="Dashboard: ShopGenie Live with all three steps done">
+  <figcaption>All three steps done: Connected, app embed on and switched on, and the checkout step <b>Detected on your store</b>.</figcaption>
+</figure>
+
+<h4>The ShopGenie page</h4>
+<figure>
+  <img src="images/11-chat-page.png" alt="ShopGenie page with steps and Status panel">
+  <figcaption>Growdhi AI › ShopGenie AI Assistant: the setup steps and, on the right, Status (published theme, app embed, checkout chat) with <b>Open checkout editor</b> and <b>Open theme editor</b>.</figcaption>
+</figure>
+<p>The chat's name, colours, avatar, greeting, suggestions and feedback questions are set in your Growdhi account, not in the app.</p>
+
+<h3>Result: what shoppers see</h3>
+<figure class="pair">
+  <img src="images/24-store-chat-launcher.png" alt="ShopGenie launcher at the bottom right">
+  <img src="images/25-store-chat-open.png" alt="ShopGenie greeting with suggestions">
+  <figcaption>The ShopGenie launcher sits at the bottom right of every page and moves up above sticky Add to cart bars and cookie banners (left). Clicking it opens the chat with a greeting and suggestions (right).</figcaption>
+</figure>
+<figure class="pair">
+  <img src="images/26-store-chat-answer.png" alt="ShopGenie answering hiking jackets under $200">
+  <img src="images/27-store-chat-products.png" alt="ShopGenie product cards with Add to Cart">
+  <figcaption>Asking <i>"Show me hiking jackets under $200"</i>: a written answer (left), then product cards with colour, size and <b>Add to Cart</b>, plus follow-up suggestions (right).</figcaption>
+</figure>
+<figure class="phone">
+  <img src="images/28-store-chat-mobile.png" alt="ShopGenie full screen on a phone">
+  <figcaption>On phones the chat opens full screen, and only when the shopper taps the launcher.</figcaption>
+</figure>
+
+<h3>Troubleshooting</h3>
+<table>
+  <tr><th style="width:30%">Issue</th><th style="width:30%">Likely cause</th><th>Fix</th></tr>
+  <tr><td>The chat launcher doesn't appear</td><td>App embed off, or ShopGenie switched off</td><td>Check the Dashboard badge; Turn on in theme and Save, or switch it on.</td></tr>
+  <tr><td>The chat opens but doesn't answer</td><td>Invalid key or base URL</td><td>ShopGenie card › Connected › <b>Edit</b>, then Test and save.</td></tr>
+  <tr><td>Checkout step not ticked</td><td>Block not saved, or the page not opened since (Plus: both Checkout and Thank you)</td><td>Save in the checkout editor, open the page in the editor or place a test order, then come back; or tick <b>I've added it</b>.</td></tr>
+  <tr><td>No feedback card on the thank-you page (other plans)</td><td>Block not added or not saved, ShopGenie off, or purchase feedback off in Growdhi</td><td>Check the block in the checkout editor (a warning there names the reason) and Save; turn on purchase feedback (show after purchase) in Growdhi. Each order is asked once.</td></tr>
+  <tr><td>No chat on the checkout page (Plus)</td><td>ShopGenie chat not added to the Checkout page or not saved, ShopGenie off, or another chat app active</td><td>Check the Checkout page in the checkout editor (Apps) and Save. Shopify allows one chat app there. Not a Plus store? Checkout chat is Plus only.</td></tr>
+  <tr><td>No chat on the thank-you page (Plus)</td><td>Block not added to the Thank you page or not saved, ShopGenie off, or another chat app active</td><td>Check the Thank you page in the checkout editor and Save. Shopify allows one chat app there. Ask the Growdhi team if the block shows nothing.</td></tr>
+  <tr><td>No microphone in the chat at checkout or on the thank-you page</td><td>Shopify's chat window doesn't allow microphone access</td><td>Expected: buyers type there. Voice input works on store pages only. See <a href="#checkout-chat-limits">Limits of the chat on checkout and the thank-you page</a>.</td></tr>
+  <tr><td>No chat icon at checkout on a phone</td><td>Shopify hides the chat on mobile when it would cover something important, such as the checkout button</td><td>Expected, set by Shopify; it can't be turned off.</td></tr>
+  <tr><td>Launcher covers another button</td><td>A fixed element in the bottom right corner</td><td>The launcher lifts above bottom bars automatically; tell the Growdhi team which element it overlaps.</td></tr>
+</table>
+
+<h3>FAQ</h3>
+<p><b>Do I need to add anything to the theme?</b> No. The launcher and chat window are added by the app embed.</p>
+<p><b>Does it work on every page?</b> Yes, every store page once the embed is on; plus checkout (Shopify Plus) and the thank-you page with their blocks.</p>
+<p><b>What does a store without Shopify Plus get after the order?</b> The <b>ShopGenie feedback</b> card on the thank-you page (see <a href="#chat-checkout">Step 3</a>, <a href="#thank-you-block">Other plans: ShopGenie feedback card</a>). The chat on checkout and the thank-you page is for Plus stores; the card asks the same question.</p>
+<p><b>Can buyers use voice input at checkout or on the thank-you page?</b> No. Shopify's chat window there blocks the microphone, so the microphone button is hidden and buyers type. Shopify has a feature request open for it.</p>
+<p><b>Can I move the chat?</b> No. On store pages, checkout and the thank-you page it always sits at the bottom right. Use one chat app at a time (see <a href="#chat-everywhere">Good to know</a>).</p>
+<p><b>Do products added from the chat show in the theme's cart?</b> Yes. The cart count and cart drawer update straight away, on any theme.</p>
+
+<!-- ============================================================ -->
+<h2 id="slider">4. AI Recommendation Engine Integration Guide</h2>
+<p class="chapter-lead">Growdhi AI Recommendations: product sliders on the home page and product pages.</p>
+
+<h3>Overview</h3>
+<p>The <b>AI Product Slider</b> shows recommendation sliders. The sliders themselves (title, colours, fonts and type) are set up in your Growdhi account; the app lists them, previews them, and adds them to your theme in one click. There are no placement IDs or code to copy.</p>
+<table>
+  <tr><th style="width:6%">#</th><th style="width:22%">Page</th><th style="width:30%">Slider type</th><th>Theme editor block</th></tr>
+  <tr><td>1</td><td>Home page</td><td>Recommended for you</td><td>AI Recommended for you</td></tr>
+  <tr><td>2</td><td>Home page</td><td>Best sellers</td><td>AI Best sellers</td></tr>
+  <tr><td>3</td><td>Home page</td><td>Trending</td><td>AI Trending</td></tr>
+  <tr><td>4</td><td>Home page</td><td>Recently viewed / searched</td><td>AI Recently viewed</td></tr>
+  <tr><td>5</td><td>Home page</td><td>New products</td><td>AI New products</td></tr>
+  <tr><td>6</td><td>Product pages</td><td>Similar products</td><td>AI Similar products</td></tr>
+  <tr><td>7</td><td>Product pages</td><td>Related products</td><td>AI Related products</td></tr>
+  <tr><td>8</td><td>Product pages</td><td>Complete the look</td><td>AI Complete the look</td></tr>
+  <tr><td>9</td><td>Cart page</td><td>Frequently bought together</td><td>AI Bought together</td></tr>
+</table>
+<div class="note"><b>Product page sliders</b> recommend for the product being viewed. The app passes the product's SKU for you; there's nothing to add to the product template.</div>
+<div class="note"><b>The cart page slider</b> (Frequently bought together) recommends for the products in the cart, using their SKUs. It shows only when the cart has products.</div>
+
+<h3>Step 1: Connect your Growdhi account</h3>
+<div class="path"><b>Path:</b> Growdhi AI › Dashboard › <b>AI Product Slider</b> card</div>
+<p>Paste the slider <b>API key</b>, check the <b>API base URL</b> and click <b>Test connection</b>, the same as for the other widgets (see the ShopGenie screenshot in step 1 above; the slider card is directly below it). If it fails, see <a href="#test-failed">If Test connection fails</a>.</p>
+
+<h3>Step 2: Switch the slider on</h3>
+<p>Switch AI Product Slider <b>on</b>. While it's off, the slider blocks are hidden in the theme editor, so do this before adding sliders.</p>
+
+<h3 id="theme-check">Check your theme: newer or older</h3>
+<p>Shopify themes come in two kinds. AI Smart Search and ShopGenie work the same way on both, but the <b>AI Product Slider</b> is added differently, so check which kind your live theme is before you add a slider in Step 3. It takes about a minute. The app checks this too and shows the right buttons for your theme.</p>
+<table>
+  <tr><th style="width:24%"></th><th>Newer theme (Online Store 2.0)</th><th>Older theme (vintage)</th></tr>
+  <tr><td><b>Examples</b></td><td>Dawn, Horizon, Refresh, Sense, Craft and most themes from 2021 on</td><td>Debut, Brooklyn, Narrative, Simple, Venture and other themes from before 2021</td></tr>
+  <tr><td><b>Files in <code>templates</code></b></td><td><code>index.json</code>, <code>product.json</code></td><td><code>index.liquid</code>, <code>product.liquid</code></td></tr>
+  <tr><td><b>Theme editor › Add section › Apps</b></td><td>Lists app blocks, including the Growdhi AI slider blocks once AI Product Slider is switched on in the app</td><td>"No app blocks available for this section"</td></tr>
+  <tr><td><b>Search and ShopGenie</b></td><td colspan="2">The same on both: an app embed you switch on under App embeds</td></tr>
+  <tr><td><b>Sliders</b></td><td>A block in an Apps section: <b>Add to home page</b> or <b>Add to product page</b> in the app, then drag it into place</td><td>One app embed per slider type: <b>Turn on in theme</b> in the app, then choose <b>Where on the page</b></td></tr>
+</table>
+
+<div class="step-head">
+<h4>Find your live theme</h4>
+<div class="path"><b>Path:</b> Shopify admin › <b>Online Store</b> › <b>Themes</b></div>
+</div>
+<p>The large card at the top is your <b>live (published) theme</b>: the one shoppers see, and the one the app reads. The themes under <b>Draft themes</b> are not live; the widgets don't show on them until you publish one.</p>
+<figure>
+  <img src="images/32-themes-page.png" alt="Online Store › Themes with the live theme card, Edit theme and Draft themes">
+  <figcaption>Online Store › Themes: (1) your live theme, (2) Edit theme opens it in the theme editor, (3) draft themes are not live.</figcaption>
+</figure>
+
+<div class="step-head">
+<h4>Check its templates (the quickest check)</h4>
+<div class="path"><b>Path:</b> Online Store › Themes › live theme card › <b>⋯</b> › <b>Edit code</b> › <b>templates</b></div>
+</div>
+<ol>
+  <li>On the live theme card, click <b>⋯</b> (next to Edit theme) and choose <b>Edit code</b>.</li>
+  <li>In the file list on the left, click the <b>templates</b> folder to open it.</li>
+  <li>Look at <b>index</b> and <b>product</b>: ending in <code>.json</code> means a newer theme, ending in <code>.liquid</code> means an older theme.</li>
+  <li>Close the code editor without changing anything.</li>
+</ol>
+<figure>
+  <img src="images/33-theme-check-templates.png" alt="Code editor templates folder: index.json and product.json on a newer theme, index.liquid and product.liquid on an older theme">
+  <figcaption>Edit code › templates: (1) a newer theme has <code>index.json</code> and <code>product.json</code>; (2) an older theme has <code>index.liquid</code> and <code>product.liquid</code>.</figcaption>
+</figure>
+<div class="note"><b>Only look at index and product.</b> Newer themes still have a few <code>.liquid</code> templates, such as <code>gift_card.liquid</code>. What matters is the home page (<code>index</code>) and product page (<code>product</code>) templates, where sliders go.</div>
+
+<div class="step-head">
+<h4>Or check in the theme editor</h4>
+<div class="path"><b>Path:</b> Online Store › Themes › <b>Edit theme</b> › <b>Template</b> › <b>Add section</b> › <b>Apps</b></div>
+</div>
+<ol>
+  <li>On the live theme card, click <b>Edit theme</b>. The theme editor opens on the Home page.</li>
+  <li>In the left sidebar, under <b>Template</b>, click <b>Add section</b>.</li>
+  <li>Switch the list from <b>Sections</b> to <b>Apps</b>.</li>
+  <li>Read the list, then close it (press Esc). Don't click Save; nothing has changed.</li>
+</ol>
+<figure>
+  <img src="images/34-theme-newer-app-blocks.png" alt="Newer theme: Add section › Apps lists the Growdhi AI slider blocks">
+  <figcaption>Newer theme: (1) Home page, (2) Template › Add section, (3) Apps, (4) the Growdhi AI slider blocks are listed. Sliders are added as blocks.</figcaption>
+</figure>
+<figure>
+  <img src="images/35-theme-older-no-app-blocks.png" alt="Older theme: Add section › Apps says No app blocks available for this section">
+  <figcaption>Older theme: (1) Template › Add section, (2) Apps, (3) "No app blocks available for this section". (4) Sliders still show on these themes, added with an app embed instead.</figcaption>
+</figure>
+
+<h4>What this means for your sliders</h4>
+<p><b>Newer theme:</b> nothing special. In <a href="#slider-add">Step 3</a> below, click <b>Add to home page</b> or <b>Add to product page</b>; the slider is added as a block that you drag into place.</p>
+<p><b>Older theme:</b> the AI Product Slider page shows <b>Turn on in theme</b> instead of the add buttons. Each slider type has its own app embed with the same name (AI Best sellers, AI New products, AI Trending, …):</p>
+<ol>
+  <li>On the AI Product Slider page, select the slider and click <b>Turn on in theme</b>. The theme editor opens on <b>App embeds</b> with that slider's embed switched on.</li>
+  <li>Click the embed's name to open its settings.</li>
+  <li>Set <b>Which one</b> (1st to 5th) if Growdhi has several sliders of this type, in the order the AI Product Slider page lists them.</li>
+  <li>Set <b>Where on the page</b>: Top of the page, After the 1st to 5th section, or Bottom of the page, above the footer. The preview moves the slider as you change it.</li>
+  <li>Adjust the width and spacing if needed, then click <b>Save</b>.</li>
+</ol>
+<figure>
+  <img src="images/36-theme-older-slider-embed.png" alt="Older theme: App embeds with AI New products switched on, Which one and Where on the page settings, and the slider after the first section">
+  <figcaption>Older theme, App embeds: (1) App embeds, (2) the AI New products embed switched on, (3) Which one, (4) Where on the page, (5) the slider showing after the 1st section.</figcaption>
+</figure>
+<div class="warn"><b>One way per slider.</b> Don't add the same slider as both a block and an app embed on one page, or it shows twice. If you later move to a newer theme, add the sliders as blocks there and leave the embeds off. See <a href="#themes">Themes: new, older and changing themes</a> for changing your live theme.</div>
+
+<h3 id="slider-add">Step 3: Add a slider to your store</h3>
+<div class="path"><b>Path:</b> Growdhi AI › <b>AI Product Slider</b> (left menu, or <b>Manage sliders</b> on the card)</div>
+<p>The page lists every slider set up in Growdhi, grouped by page: <b>Home page</b>, <b>Product pages</b> and <b>Coming soon</b>. Each group shows how many sliders it has and how many are on your store, and has a <b>Theme editor</b> link. Each slider shows its colour, name, type, which one it is (1st, 2nd…) and whether it's on your store.</p>
+<figure>
+  <img src="images/15-slider-page.png" alt="AI Product Slider page with sliders grouped by page and a live preview">
+  <figcaption>The AI Product Slider page: sliders by page, the selected slider's preview (Desktop or Mobile), and Status on the right.</figcaption>
+</figure>
+<ol>
+  <li>Click a slider to preview it, drawn with its real title, colours and fonts.</li>
+  <li>Click <b>Add to home page</b> (or <b>Add to product page</b> for product page types).</li>
+</ol>
+<figure>
+  <img src="images/16-slider-add-to-home.png" alt="AI Trending preview with Add to home page">
+  <figcaption>The selected slider (AI Trending): its preview, type, page, fonts and colours, and <b>Add to home page</b>.</figcaption>
+</figure>
+<ol start="3">
+  <li>The theme editor opens with the slider block added to the page in a new <b>Apps</b> section.</li>
+  <li>Drag the <b>Apps</b> section up or down to where the slider should appear.</li>
+  <li>Click <b>Save</b>, then come back to the app; the slider shows as <span class="badge live">On home page</span>.</li>
+</ol>
+<figure>
+  <img src="images/17-slider-theme-editor-block.png" alt="Theme editor with the AI Trending block added">
+  <figcaption>Theme editor: (1) the <b>AI Trending</b> block was added, (2) drag its Apps section into place, (3) <b>Save</b>.</figcaption>
+</figure>
+
+<h3>Step 4: Adjust the slider's settings (optional)</h3>
+<p>Click the slider block in the theme editor to see its settings:</p>
+<figure>
+  <img src="images/18-slider-block-settings.png" alt="Slider block settings: Which one, Width, Spacing">
+  <figcaption>Slider block settings: (1) Which one, (2) Width, (3) Spacing.</figcaption>
+</figure>
+<table>
+  <tr><th style="width:30%">Setting</th><th>What it does</th></tr>
+  <tr><td><b>Which one</b></td><td>With several sliders of one type in Growdhi, pick the 1st to 5th, in the order the AI Product Slider page lists them.</td></tr>
+  <tr><td><b>Slider width</b></td><td><b>Same as the theme's section</b>, or <b>Custom maximum width</b> (600 to 1800 px, centred).</td></tr>
+  <tr><td><b>Spacing on desktop and tablet</b></td><td>Left and right, top and bottom padding (0 to 100 px).</td></tr>
+  <tr><td><b>Spacing on mobile</b></td><td>The same for screens up to 749 px wide (0 to 60 px).</td></tr>
+</table>
+<figure>
+  <img src="images/14-slider-steps-done.png" alt="Dashboard: AI Product Slider Live with sliders listed per page">
+  <figcaption>The Dashboard lists the sliders on your store per page (here: Best sellers and Recommended for you on the home page), with a <b>Theme editor</b> link for each page and <b>Manage sliders</b>.</figcaption>
+</figure>
+
+<h3>Result: what shoppers see</h3>
+<figure>
+  <img src="images/30-store-slider-desktop.png" alt="Best seller and Recommended for you sliders on the home page">
+  <figcaption>Home page: the AI Best Seller and Recommended For You sliders, each card with brand, SKU, colour and size, price, stock and <b>Add to Cart</b>.</figcaption>
+</figure>
+<figure class="phone">
+  <img src="images/29-store-slider-mobile.png" alt="Slider on a phone with the next card peeking">
+  <figcaption>On phones one card shows at a time with the next one peeking in, so shoppers know to swipe.</figcaption>
+</figure>
+<p>Add to Cart from a slider adds the product with the chosen colour and size, and the theme's cart updates the same way as from ShopGenie.</p>
+
+<h3>Troubleshooting</h3>
+<table>
+  <tr><th style="width:30%">Issue</th><th style="width:30%">Likely cause</th><th>Fix</th></tr>
+  <tr><td>No slider on the store</td><td>Card says "None yet" or <b>Not on your store yet</b></td><td>Add one from the AI Product Slider page and Save in the theme editor.</td></tr>
+  <tr><td>Slider blocks missing in the theme editor</td><td>AI Product Slider is switched off</td><td>Switch it on in the app, then reopen the theme editor.</td></tr>
+  <tr><td>A note shows in the editor: "there's no 2nd … slider"</td><td>Which one points to a slider that doesn't exist</td><td>Set Which one to a slider listed on the AI Product Slider page.</td></tr>
+  <tr><td>Note: "sliders show only on product pages"</td><td>A product page type was added to the home page</td><td>Remove it there and add it with <b>Add to product page</b>.</td></tr>
+  <tr><td>The same slider shows twice</td><td>Added twice, or as both a block and an app embed (older themes)</td><td>Remove one in the theme editor.</td></tr>
+</table>
+
+<h3>FAQ</h3>
+<p><b>Where do I change a slider's title or colours?</b> In your Growdhi account. The app's preview and your store pick up the changes.</p>
+<p><b>Can I put a slider anywhere on the page?</b> Yes: drag its Apps section in the theme editor (or, on older themes, choose <b>Where on the page</b>).</p>
+<p><b>How do I remove a slider?</b> In the theme editor, select its block and delete it, then Save.</p>
+
+<!-- ============================================================ -->
+<h2 id="themes">5. Themes: new, older and changing themes</h2>
+<p>To find out which kind your theme is, with screenshots, see <a href="#theme-check">Check your theme</a> in the AI Recommendation Engine Integration Guide.</p>
+<p>All three widgets work on Shopify's newer themes (Online Store 2.0, such as Dawn, Horizon and their family) and on older "vintage" themes (such as Debut and Brooklyn). Only where sliders are added differs:</p>
+<table>
+  <tr><th style="width:24%"></th><th>Newer themes (Dawn, Horizon, …)</th><th>Older themes (Debut, Brooklyn, …)</th></tr>
+  <tr><td><b>Search and ShopGenie</b></td><td>App embed, switched on under App embeds</td><td>Same</td></tr>
+  <tr><td><b>Sliders</b></td><td>A block in an Apps section: <b>Add to home page / Add to product page</b>, then drag it into place</td><td>One app embed per slider type (AI Best sellers, AI Trending, …): <b>Turn on in theme</b>, then choose <b>Where on the page</b> (top, after the 1st to 5th section, or above the footer)</td></tr>
+</table>
+<div class="note"><b>Older themes</b> can't hold app blocks (the theme editor says "Liquid templates don't support sections and blocks"). The app recognises these themes and shows <b>Turn on in theme</b> in place of the add buttons.</div>
+<h4>Publishing a different theme</h4>
+<p>App embeds and sliders are saved per theme. After you publish another theme, the Dashboard and widget pages show <b>"Your live theme changed to …"</b>, and the steps that new theme still needs open again. Turn the embeds on in the new theme, add your sliders, then click <b>My settings are fine</b>. The Dashboard's top card and the Status panels then show the new theme's name and type, so check whether it is Online Store 2.0 or Vintage before adding sliders.</p>
+<figure>
+  <img src="images/39-theme-changed-notice.png" alt="Your live theme changed to … notice with Open theme editor and My settings are fine">
+  <figcaption>After publishing another theme: (1) "Your live theme changed to …" names the new theme, with links to the widget pages to check; (2) My settings are fine hides the notice once you've checked.</figcaption>
+</figure>
+<h4>What the app never changes</h4>
+<p>Your theme's code. Everything is added with app embeds and app blocks, so uninstalling the app leaves the theme as it was. The one exception is the optional search tab title snippet, which you paste yourself and should remove yourself if you uninstall.</p>
+<h4>Headless storefronts</h4>
+<p>The search bar, chat and sliders need an Online Store theme. On a headless storefront (Hydrogen or another custom front end) only the checkout and thank-you page features work; the store widgets need separate developer work.</p>
+
+<!-- ============================================================ -->
+<h2 id="help">6. Troubleshooting and FAQ</h2>
+<p>Most problems show on the widget's Dashboard card or in its Status panel, which turns amber and names what needs attention.</p>
+<table>
+  <tr><th style="width:30%">Problem</th><th style="width:28%">Check</th><th>Fix</th></tr>
+  <tr><td>A widget doesn't show on the store</td><td>Its badge on the Dashboard</td><td><b>Not connected</b>: connect it. <b>Off</b>: switch it on. <b>Embed off in theme</b>: Turn on in theme, then Save.</td></tr>
+  <tr><td>It stopped showing after a theme change</td><td>"Your live theme changed to …" notice</td><td>Turn the embeds on and add sliders in the new theme, then click <b>My settings are fine</b>.</td></tr>
+  <tr><td>"Connection failed" on a card</td><td>The reason on the red banner</td><td>Click <b>Test again</b>; if it keeps failing, check the key or ask the Growdhi team. The widget keeps its settings meanwhile.</td></tr>
+  <tr><td>Test connection fails</td><td>The red <b>Connection failed</b> banner</td><td>Wrong key or base URL; nothing was saved. Paste that widget's own key, check the URL, test again. See <a href="#test-failed">If Test connection fails</a>.</td></tr>
+  <tr><td>Products link to the wrong site</td><td>Product links in your Growdhi catalog</td><td>Search, chat and slider products open the link in the Growdhi catalog; ask the Growdhi team to sync the catalog with your Shopify store.</td></tr>
+</table>
+<p><b>Can I see or change an API key?</b> Yes: the widget's card › Connected › <b>Edit</b>. The key is hidden; the eye icon shows it. Changing it runs Test connection again before saving.</p>
+<p><b>Does switching a widget off remove anything?</b> No. It stops showing on the store and keeps all its settings.</p>
+<p><b>What happens if I uninstall?</b> The widgets stop showing at once and Shopify deletes the app's settings. If you added the search tab title snippet, remove it from the theme code.</p>
+<p><b>Can I preview before shoppers see it?</b> Yes: turn the embeds on in an unpublished theme and use its preview, or use <b>Preview on your store</b> for the search design.</p>
+
+<!-- ============================================================ -->
+<h2 id="ga4">7. Google Analytics 4 (GA4) Event Tracking</h2>
+<p>Growdhi AI widgets automatically send Google Analytics 4 (GA4) events to help measure shopper engagement, widget performance and customer interactions. They show how shoppers use the AI features across your store: AI Smart Search, ShopGenie and the AI Product Sliders.</p>
+<p>Each widget adds its events to the store page's data layer (<code>window.dataLayer</code>) at the same moment it records them for Growdhi's own reports. Google Tag Manager (GTM) picks them up and sends them to your GA4 property. There's nothing to switch on in the app: the events are sent while a widget is live on your store.</p>
+
+<h3 id="ga4-before">GA4 prerequisites</h3>
+<p>Before Growdhi AI widget events can be tracked, Google Analytics 4 must be set up on your store:</p>
+<ul>
+  <li><b>A Google Analytics 4 (GA4) property</b>, and Editor rights in it.</li>
+  <li><b>Google Tag Manager (GTM) on your store pages</b>: a GTM container added to the theme (usually <code>layout/theme.liquid</code>, by you or your agency) with your GA4 configuration (Google tag) inside it, and Publish rights in that container.</li>
+  <li><b>The widgets live</b>: connected, switched on and on your live theme (see the <a href="#search">AI Search</a>, <a href="#chat">AI ShopGenie</a> and <a href="#slider">AI Recommendation Engine</a> guides).</li>
+</ul>
+
+<h3 id="ga4-gtm-import">Send the ecommerce events to GA4 (GTM import)</h3>
+<p>The events reach your store's data layer; GA4 gets them only through a GA4 tag in GTM. Import <code>docs/gtm/growdhi-ga4-events-gtm-import.json</code> once: GTM → <b>Admin → Import Container</b>, choose the file, workspace <b>Existing</b>, option <b>Merge → Rename conflicting tags, triggers and variables</b>, Confirm. It adds a <b>Growdhi GA4 events</b> folder with the trigger (custom events <code>view_item_list</code>, <code>view_item</code>, <code>view_cart</code>, <code>add_to_cart</code>, <code>remove_from_cart</code>, <code>begin_checkout</code>, <code>checkout_started</code>, <code>checkout_as_guest</code>, <code>add_shipping_info</code>, <code>add_payment_info</code>, <code>purchase</code>), the data layer variables and one <b>GA4 Event</b> tag (event name <code>{{Event}}</code>, ecommerce data from the data layer, parameters <code>page_type</code>, <code>user_type</code>, <code>ai_tool</code>, <code>search_term</code>, <code>user_id</code>). Then open the variable <b>Growdhi - GA4 Measurement ID</b>, replace <code>G-XXXXXXXXXX</code> with your GA4 ID, check in Preview that the tag fires on <b>View Item List</b>, and <b>Publish</b>. Register <code>page_type</code>, <code>user_type</code>, <code>ai_tool</code> and <code>search_term</code> as event-scoped custom dimensions in GA4 to see them in reports.</p>
+<h3 id="ga4-current">Current implementation</h3>
+<p>The events are pushed to the data layer of the store page itself, so GTM must run on that page. The Growdhi app doesn't add GTM or GA4 to your theme; it never edits theme code.</p>
+<div class="warn"><b>GTM is needed.</b> Shopify's <b>Google &amp; YouTube</b> app and Shopify <b>customer events</b> (custom pixels) can't read these events: the Google &amp; YouTube app doesn't read data layer events, and custom pixels run in a separate sandbox that can't see the store page's data layer. You can keep the Google &amp; YouTube app for purchases and other store events next to GTM.</div>
+<div class="note"><b>Note:</b> Growdhi AI widget events reach Google Analytics 4 only after GA4 has been set up in GTM as below. Without GTM the events are still recorded by Growdhi in its own reports.</div>
+
+<h3 id="ga4-search">AI Search</h3>
+<p>The following GA4 events are tracked for the AI Smart Search widget:</p>
+<table>
+  <tr><th style="width:28%">Event</th><th style="width:34%">When it's sent</th><th>Parameters</th></tr>
+  <tr><td><code>page_view</code></td><td>The AI search widget is shown on a page</td><td><code>page_location</code>: the page's address</td></tr>
+  <tr><td><code>click</code></td><td>The shopper clicks a product in the search: a search result, a suggestion, an autocomplete result, or a popular or featured product</td><td><code>search_term</code>: the search (<b>popular</b> or <b>featured</b> for those lists)<br><code>product_sku</code>: the product's SKU<br><code>position</code>: its place in the list<br><code>click_source</code>: <b>search_results</b>, <b>suggestions</b>, <b>autocomplete</b>, <b>popular</b> or <b>featured_products</b></td></tr>
+  <tr><td><code>no_results</code></td><td>A search returns no results</td><td><code>search_term</code>: the search</td></tr>
+  <tr><td><code>facet_click</code></td><td>The shopper picks a filter on the search results page</td><td><code>search_term</code>: the search<br><code>facet_type</code>: the filter group, e.g. <b>color</b>, <b>size</b> or <b>rating</b><br><code>facet_value</code>: the value picked</td></tr>
+  <tr><td><code>cart_add</code></td><td>The shopper adds a product to the cart after finding it in the search: the same product, or on the product page they opened from a search result, within 30 minutes of the click</td><td><code>search_term</code>: the search<br><code>product_id</code>, <code>product_sku</code>: the product<br><code>position</code>: its place in the results<br><code>quantity</code></td></tr>
+</table>
+
+<h3 id="ga4-shopgenie">AI ShopGenie</h3>
+<p>The following GA4 events are tracked for the ShopGenie chat:</p>
+<table>
+  <tr><th style="width:28%">Event</th><th style="width:34%">When it's sent</th><th>Parameters</th></tr>
+  <tr><td><code>open</code></td><td>The chat is opened (by the shopper or by itself)</td><td><code>page_location</code>: the page's address</td></tr>
+  <tr><td><code>conversation_start</code></td><td>The shopper starts a conversation (their first question)</td><td>None</td></tr>
+  <tr><td><code>response_delivered</code></td><td>ShopGenie delivers an answer</td><td><code>product_count</code>: how many products the answer shows</td></tr>
+  <tr><td><code>click_on_product</code></td><td>The shopper clicks a product ShopGenie recommended</td><td><code>product_id</code>: the product's ID or SKU<br><code>product_name</code>: its name</td></tr>
+  <tr><td><code>cart_add</code></td><td>The shopper adds a product to the cart from the chat (a product card or a bundle), once the add succeeds</td><td><code>product_id</code>: the product's SKU<br><code>product_name</code>: its name<br><code>variant_sku</code>: the variant's SKU<br><code>quantity</code>, <code>price</code> (one unit), <code>value</code> (price × quantity), <code>currency</code><br><code>source</code>: where in the chat it was added</td></tr>
+</table>
+<p>ShopGenie also sends these more detailed events:</p>
+<table>
+  <tr><th style="width:28%">Event</th><th style="width:34%">When it's sent</th><th>Parameters</th></tr>
+  <tr><td><code>interaction</code></td><td>The shopper uses the chat window or the launcher</td><td><code>cta_text</code>: what they did:<br><b>open</b>, <b>close</b>: the launcher or ✕<br><b>maximize</b>, <b>minimize</b>: the expand button<br><b>clear chat</b>: Clear chat, then confirmed<br><b>page reload</b>: the page was reloaded with the chat open<br><b>proactive …</b>: the chat opened by itself, e.g. <b>proactive first time visitor</b>, <b>proactive scroll 50 percent</b>, <b>proactive view 3 plus products</b>, <b>proactive return to cart</b>, <b>proactive idle 30 seconds</b><br><b>send</b>: the send button<br><b>mic</b>: voice input started</td></tr>
+  <tr><td><code>prompt</code></td><td>ShopGenie has answered a question</td><td><code>cta_text</code>: how it was asked (<b>send</b> or <b>enter</b>)<br><code>searched_text</code>: the shopper's question<br><code>response</code>: ShopGenie's answer</td></tr>
+  <tr><td><code>suggestion_click</code></td><td>The shopper clicks something in an answer</td><td><code>cta_text</code>: the suggestion, product name or link text<br><code>category</code>: <b>Suggestion</b>, <b>Recommended Products</b> or <b>Link Click</b></td></tr>
+  <tr><td><code>feedback</code></td><td>The shopper rates an answer with 👍 or 👎</td><td><code>cta_text</code>: <b>Good</b> or <b>Bad</b><br><code>category</code>: what was rated: <b>Suggestion</b>, <b>Recommended Products</b> or <b>Text Response</b></td></tr>
+</table>
+
+<h3 id="ga4-recommendation">AI Recommendation Engine</h3>
+<p>The following GA4 events are tracked across all recommendation sliders (home page, product page and cart page):</p>
+<table>
+  <tr><th style="width:28%">Event</th><th style="width:34%">When it's sent</th><th>Parameters</th></tr>
+  <tr><td><code>impression</code></td><td>A slider is shown to the shopper (once per slider per page view, when its first products come into view)</td><td rowspan="2"><code>widget</code>: the slider type, e.g. <b>recommended</b>, <b>best-sellers</b>, <b>cart-recommendations</b><br><code>placement_id</code>: the slider's ID in Growdhi<br><code>slider_name</code>: its title<br><code>page_type</code>: where it is, e.g. <b>homepage</b>, <b>product</b>, <b>cart</b><br>Impression: <code>product_skus</code> (comma separated), <code>product_count</code><br>Click: <code>product_sku</code>, <code>position</code></td></tr>
+  <tr><td><code>click</code></td><td>The shopper clicks a recommended product</td></tr>
+</table>
+
+<h3 id="ga4-impressions">Product impressions (view_item_list)</h3>
+<p>The GA4 ecommerce event <code>view_item_list</code> measures which products shoppers actually see in product lists. It's sent for every product list on your store pages: your theme's own lists (the collection page grid, product sections on the home page, related products on product pages, your theme's search page) and the Growdhi AI lists (recommendation sliders, AI Search's dropdown and results page, and ShopGenie's product cards). It comes from its own app embed, <b>Growdhi GA4 events</b>, so it works whether or not any Growdhi AI widget is on, with no theme code to add. The events are pushed to your store page's data layer, where the Google Tag Manager installed in your theme reads them (GTM's Preview / Tag Assistant shows them). Only <code>purchase</code> comes from the Growdhi custom pixel (see Purchases below).</p>
+<div class="path"><b>Path:</b> Growdhi AI › <b>GA4 events</b> card › <b>Turn on in theme</b></div>
+<ol>
+  <li>On the app's home page, find the <b>GA4 events</b> card (badge <b>Off</b>).</li>
+  <li>Click <b>Turn on in theme</b>. The theme editor opens on <b>App embeds</b> with <b>Growdhi GA4 events</b> switched on.</li>
+  <li>Click <b>Save</b> in the theme editor. Back in the app, the card's badge turns <b>On</b>.</li>
+</ol>
+<ul>
+  <li><b>Home page: on load.</b> Like <code>page_view</code>, each product list on the home page (theme sections and AI sliders) is sent as soon as it is on the page, with all its products, without waiting for the shopper to scroll to it. A slider that loads a moment later is sent when it appears. Products the theme hides (a closed drawer) wait until they show.</li>
+  <li><b>Other pages: only products the shopper sees.</b> A product counts once at least half of its card is on screen. If the shopper first sees 4 products, one event is sent with those 4. Scrolling on to 2 more sends another event with only those 2. A carousel's hidden slides count once they are scrolled into view.</li>
+  <li><b>Once per product per page.</b> A product seen again on the same page isn't sent again. On the next page it counts again.</li>
+  <li><b>Sorting and filtering.</b> When the shopper sorts or filters a collection, or the AI Search results, the reloaded list is sent again with the sort and filters in its name, for example <b>Mens | Sort: Price, low to high | Filter: Product type: Jackets</b>.</li>
+  <li><b>Not sent:</b> the product on its own product page, menus, the header and footer, the cart, and a section with a single featured product.</li>
+</ul>
+<table>
+  <tr><th style="width:28%">Parameter</th><th>What it holds</th></tr>
+  <tr><td><code>ai_tool</code></td><td>Which list: <b>AI Search</b>, <b>Recommendation Engine</b>, <b>ShopGenie</b>, or <b>NA</b> for your theme's lists</td></tr>
+  <tr><td><code>client_id</code></td><td>A unique ID for the shopper's device: the Google Analytics client ID from the <code>_ga</code> cookie, else Shopify's visitor ID, else Growdhi's guest ID (<b>null</b> if none is set yet)</td></tr>
+  <tr><td><code>user_id</code></td><td>The logged-in customer's Shopify customer ID; <b>null</b> when logged out</td></tr>
+  <tr><td><code>user_type</code></td><td><b>logged_in</b> or <b>logged_out</b></td></tr>
+  <tr><td><code>page_type</code></td><td>The page: <b>home</b>, <b>PLP</b> (collection pages), <b>PDP</b> (product pages), <b>Cart</b>, <b>Account</b> (customer account pages), <b>Wishlist</b> (a page or app page with "wishlist" in its address), or <b>Other</b> (search and other pages)</td></tr>
+  <tr><td><code>search_term</code></td><td>The search (AI Search and search pages) or the shopper's last question (ShopGenie); <b>null</b> when there's no search</td></tr>
+  <tr><td><code>ecommerce.item_list_id</code>, <code>ecommerce.item_list_name</code></td><td>The list (the same values as on each item below)</td></tr>
+  <tr><td><code>ecommerce.currency</code></td><td>The shopper's currency</td></tr>
+  <tr><td><code>ecommerce.items</code></td><td>The products seen, each with:<br><code>item_id</code>: the SKU (the product's ID if it has none)<br><code>item_name</code>, <code>item_brand</code> (vendor), <code>price</code> (the price shown)<br><code>item_original_price</code>: the struck-through compare-at price, or the price when there is none<br><code>item_category</code>: the product type, or the AI widget's categories in <code>item_category</code> to <code>item_category5</code> (<b>NA</b> when empty)<br><code>index</code>: its position in the list (1 = first)<br><code>item_list_id</code>, <code>item_list_name</code>: the list, e.g. <b>best_sellers</b> / <b>Best Sellers</b> (a section's heading), the collection's handle and title, <b>search_results</b> / <b>Search Results</b>, <b>ai_best_seller</b> / <b>AI Best Seller</b> (a slider's title), <b>shopgenie_recommended_products</b>. The name adds the sort and filters, and the ID stays the list's own.<br><code>item_variant</code>, <code>item_variant_id</code>: the first variant in stock<br><code>item_status</code>: <b>in-stock</b> or <b>out-of-stock</b></td></tr>
+</table>
+<p>As GA4 recommends, <code>{ ecommerce: null }</code> is pushed just before each event, so one event's products don't carry over to the next. In GTM, a GA4 event tag named <code>view_item_list</code> with <b>Send Ecommerce data</b> (Data Layer) sends it to GA4's standard item list reports. The recommendation sliders' <code>impression</code> event above is still sent too.</p>
+<h3 id="ga4-view-item">Product page views (view_item)</h3>
+<p>The same <b>Growdhi GA4 events</b> app embed sends the GA4 event <code>view_item</code> when a shopper opens a product page: once per page load, and again only if the page switches to another product without reloading (choosing another variant doesn't send it again). It has the same <code>client_id</code>, <code>user_id</code>, <code>user_type</code>, <code>page_type</code> (<b>PDP</b>), <code>search_term</code> (<b>null</b>) and <code>ai_tool</code> (<b>NA</b>) as <code>view_item_list</code>, and:</p>
+<table>
+  <tr><th style="width:28%">Parameter</th><th>What it holds</th></tr>
+  <tr><td><code>ecommerce.currency</code></td><td>The shopper's currency (ISO code, e.g. <b>INR</b>)</td></tr>
+  <tr><td><code>ecommerce.value</code></td><td>The product's price as shown on the page</td></tr>
+  <tr><td><code>ecommerce.items</code></td><td>The product, with the same fields as in <code>view_item_list</code>, for the selected variant (the one in the page address, else the one the page opens with): <code>item_variant</code> is its options, e.g. <b>Red | M</b> (<b>NA</b> for a product without options), <code>item_status</code> its stock, <code>price</code> its price and <code>item_original_price</code> its compare-at price. <code>item_list_id</code> / <code>item_list_name</code> are <b>pdp</b> / <b>Product Detail Page</b> and <code>index</code> is 1.</td></tr>
+</table>
+<h3 id="ga4-add-to-cart">Add to cart (add_to_cart)</h3>
+<p>The <b>Growdhi GA4 events</b> app embed also sends <code>add_to_cart</code> each time products are added to the cart, from anywhere on your store: product pages, collection pages, quick views, the Growdhi AI widgets, other apps, the <b>+</b> button on a cart line, and <b>Buy it now</b> or express checkout buttons (Shop Pay, Apple Pay, PayPal) on a product page, which go straight to checkout without the cart. It's sent only after the cart has really changed, so a failed add sends nothing, and lowering a quantity or removing a product isn't an add. It has the same <code>client_id</code>, <code>user_id</code>, <code>user_type</code>, <code>page_type</code>, <code>search_term</code> and <code>ai_tool</code> as the events above, and:</p>
+<table>
+  <tr><th style="width:28%">Parameter</th><th>What it holds</th></tr>
+  <tr><td><code>ecommerce.currency</code></td><td>The cart's currency</td></tr>
+  <tr><td><code>ecommerce.value</code></td><td>The value of what was added: price × quantity added, for each product added</td></tr>
+  <tr><td><code>ecommerce.items</code></td><td>Only the products added, with the same fields as in <code>view_item_list</code> plus <code>quantity</code>, the quantity added (with <b>+</b>, the 1 added, not the line's total). <code>price</code> is the price in the cart after discounts. <code>item_list_id</code> and <code>item_list_name</code> are <b>PDP</b> when added on a product page (Buy it now too) and <b>Cart</b> anywhere else; <code>index</code> is the product's position in the list the shopper clicked it in (a collection, a section, a slider, AI Search, ShopGenie) within the last 30 seconds, else its place in the cart.</td></tr>
+</table>
+<h3 id="ga4-view-cart">Cart page view (view_cart)</h3>
+<p>The same app embed sends <code>view_cart</code> once each time the cart page opens with products in it (not for an empty cart, and not when the cart drawer opens). <code>ecommerce.value</code> is price × quantity summed over every line; <code>ecommerce.items</code> has every line with the same fields as in <code>add_to_cart</code>, <code>quantity</code> being the line's quantity, list <b>cart</b> / <b>Cart</b> and <code>index</code> the line's position in the cart.</p>
+<h3 id="ga4-remove-from-cart">Remove from cart (remove_from_cart)</h3>
+<p>The same app embed sends <code>remove_from_cart</code> each time products leave the cart from any page: a remove button or link, the <b>−</b> button on a cart line, or the cart being cleared. Like <code>add_to_cart</code>, it's sent only after the cart has really changed. On Shopify a failed payment leaves the cart as it was, so nothing is removed and nothing is sent; the cart Shopify empties after a successful order isn't a removal either.</p>
+<table>
+  <tr><th style="width:28%">Parameter</th><th>What it holds</th></tr>
+  <tr><td><code>ecommerce.currency</code></td><td>The cart's currency (ISO code)</td></tr>
+  <tr><td><code>ecommerce.value</code></td><td>The value removed: price × quantity removed, for each product removed</td></tr>
+  <tr><td><code>ecommerce.items</code></td><td>Only the products removed, with the same fields as <code>add_to_cart</code>; <code>quantity</code> is the quantity removed (with <b>−</b>, the 1 removed), <code>item_list_id</code> / <code>item_list_name</code> are <b>cart</b> / <b>Cart</b> and <code>index</code> is the product's place in the cart.</td></tr>
+</table>
+<h3 id="ga4-purchase">Purchases and the Growdhi custom pixel</h3>
+<p>Shopify runs no theme code or app embeds on the thank-you page, and apps can't add custom pixels themselves, so you add the <b>Growdhi custom pixel</b> once. It loads your Google Tag Manager container inside Shopify's pixel sandbox only in checkout (on the first checkout event; theme code doesn't run there) and sends it <code>purchase</code> once per order. The store-page events from the <b>Growdhi GA4 events</b> app embed (<code>view_item_list</code>, <code>view_item</code>, <code>view_cart</code>, <code>add_to_cart</code>, <code>remove_from_cart</code>) go to the GTM in your theme through the page's data layer, so GTM loads only once per page. Its code holds only your GTM container ID.</p>
+<p>In checkout the pixel also sends, once per checkout: <code>checkout_started</code> when any shopper reaches the checkout page, <code>checkout_as_guest</code> when a shopper without a customer account starts checkout, <code>add_shipping_info</code> when the shipping method is chosen, and <code>add_payment_info</code> when the payment details are submitted (with <code>payment_type</code> when Shopify gives it, else <b>NA</b>). Both have the shopper fields, <code>page_type</code> <b>Checkout</b>, <code>fired_from</code> <b>custom_pixel</b> and <code>ecommerce</code> with <code>currency</code>, <code>value</code> (products after discounts), <code>coupon</code>, <code>shipping_tier</code> (<code>add_shipping_info</code> only) and <code>items</code> like <code>purchase</code>. The email and address are never sent: Google's terms forbid personal data in GA4. Stores that pasted the pixel before these events were added must paste the new code again.</p>
+<ol>
+  <li>On the app's home page, in the <b>GA4 events</b> card, click <b>Set up</b> under <b>Growdhi custom pixel</b>.</li>
+  <li>Enter your GTM container ID (for example <b>GTM-AB12CD3</b>), click <b>Save</b>, then <b>Copy code</b>.</li>
+  <li>In Shopify admin, open <b>Settings → Customer events → Add custom pixel</b>, name it <b>Growdhi AI events</b>, set <b>Customer privacy</b> to <b>Analytics</b>, paste the code, click <b>Save</b>, then <b>Connect</b>.</li>
+  <li>In GTM, add GA4 event tags for <b>view_item_list</b>, <b>view_item</b>, <b>view_cart</b>, <b>add_to_cart</b>, <b>remove_from_cart</b>, <b>begin_checkout</b>, <b>checkout_started</b>, <b>checkout_as_guest</b>, <b>add_shipping_info</b>, <b>add_payment_info</b> and <b>purchase</b> with <b>Send Ecommerce data</b> on.</li>
+  <li>The pixel loads your GTM container only in checkout, so on store pages GTM runs once, from your theme. Then publish the container.</li>
+  <li><b>No GA4 event tags in GTM?</b> Under <b>Send the checkout events with</b>, choose <b>Straight to GA4 (gtag.js)</b> and enter your GA4 <b>Measurement ID</b> (GA4 → Admin → Data streams → your web stream, <code>G-…</code>) instead of the container ID, then copy and paste the code again. The pixel then sends <code>checkout_started</code>, <code>checkout_as_guest</code>, <code>add_shipping_info</code>, <code>add_payment_info</code> and <code>purchase</code> to GA4 itself. Use one way only: don't also send them with a GTM tag, or GA4 counts them twice (and if the Google &amp; YouTube app sends <code>purchase</code> to the same property, that one is counted twice too).</li>
+</ol>
+<p>If you uninstall the app, delete the pixel in <b>Customer events</b>: Shopify doesn't remove custom pixels with the app. Check the store-page events with GTM's Preview (Tag Assistant) or Shopify's <b>Pixel Helper</b> (each one shows there as the custom event <code>growdhi_ga4</code>, with the full event in its data), and <code>purchase</code> with Shopify's <b>Pixel Helper</b> or GA4's <b>Realtime</b> report (GTM's Preview can't connect to Shopify's pixel sandbox).</p>
+<table>
+  <tr><th style="width:28%">Parameter</th><th>What it holds</th></tr>
+  <tr><td><code>client_id</code>, <code>user_id</code>, <code>user_type</code></td><td>As in the other events (Shopify's visitor ID when there's no <code>_ga</code> cookie); <code>page_type</code> is <b>Checkout</b></td></tr>
+  <tr><td><code>unique_products</code></td><td>How many different products were bought</td></tr>
+  <tr><td><code>ecommerce.transaction_id</code></td><td>The order's ID</td></tr>
+  <tr><td><code>ecommerce.value</code></td><td>The products' total after discounts (price × quantity), before shipping and tax</td></tr>
+  <tr><td><code>ecommerce.discount</code>, <code>ecommerce.coupon</code></td><td>The discount amount, and the discount code(s) used (<b>NA</b> without one)</td></tr>
+  <tr><td><code>ecommerce.tax</code>, <code>ecommerce.shipping</code>, <code>ecommerce.shipping_tier</code></td><td>Tax, shipping cost (0 when free) and the shipping method's name</td></tr>
+  <tr><td><code>ecommerce.payment_type</code></td><td>The payment method, e.g. <b>Credit Card</b></td></tr>
+  <tr><td><code>ecommerce.currency</code></td><td>The order's currency (ISO code)</td></tr>
+  <tr><td><code>ecommerce.items</code></td><td>Every product bought, with <code>quantity</code>, <code>price</code> (after discounts) and <code>item_original_price</code> (the price before discounts; the checkout has no compare-at price). <code>item_list_id</code> / <code>item_list_name</code> are the list it was added to the cart from (when the GA4 events embed saw the add), else <b>NA</b>. Categories 2 to 5 are <b>NA</b>.</td></tr>
+</table>
+
+<h3 id="ga4-notes">Good to know</h3>
+<ul>
+  <li><b>Questions and answers are shoppers' own words.</b> <code>searched_text</code>, <code>response</code> and <code>search_term</code> can hold an email address, phone number or order number a shopper typed. Google's terms don't allow personal information in GA4, so leave <code>searched_text</code> and <code>response</code> out of the tag unless you need them. GA4 also keeps only the first 100 characters of a parameter, so long answers are cut.</li>
+  <li><b>Shared names.</b> AI Search and the sliders both send <code>click</code>: tell them apart by <code>click_source</code> (search) or <code>widget</code> (sliders). AI Search and ShopGenie both send <code>cart_add</code>: search's has <code>search_term</code>, ShopGenie's has <code>source</code>. <code>page_view</code> and <code>click</code> are also names GA4 uses itself, so give your GTM GA4 event tag a name of its own for them (for example <code>search_page_view</code>); sending them as <code>page_view</code> would add to your page view count.</li>
+  <li><b>Consent.</b> The events are pushed whatever the shopper's cookie choice; whether they reach GA4 is up to your GTM consent settings (Consent Mode), like your other tags.</li>
+  <li><b>Not on the checkout or thank-you page.</b> Shopify doesn't run GTM there, so the checkout and thank-you chat and the ShopGenie feedback card send no GA4 events. Orders are counted by your GA4 purchase tracking (for example Shopify's Google &amp; YouTube app).</li>
+  <li><b>Sales from the chat</b> are reported to Growdhi separately while ShopGenie is on; that doesn't use GA4 or GTM.</li>
+  <li><b>Theme preview</b> and the theme editor send events too, if GTM loads there; use GTM Preview or a test GA4 property while testing.</li>
+</ul>
+
+<h3 id="ga4-benefits">Benefits of GA4 integration</h3>
+<p>Connecting Growdhi AI widgets to Google Analytics 4 lets you:</p>
+<ul>
+  <li>Measure shopper engagement with the AI features.</li>
+  <li>Track shopper interactions across AI Smart Search, ShopGenie and the AI Product Sliders.</li>
+  <li>Monitor recommendation impressions and product clicks.</li>
+  <li>Analyse search performance, including searches that return no results.</li>
+  <li>Measure chat usage and shopper conversations.</li>
+  <li>Build audiences and segments for marketing campaigns.</li>
+  <li>Improve the shopping experience with GA4 insights you can act on.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="klaviyo">8. Klaviyo Integration</h2>
+<p class="chapter-lead">Each new customer's Shopify ID on their Klaviyo profile, with no Shopify Flow.</p>
+
+<h3 id="klaviyo-overview">Overview</h3>
+<p>When a customer account is created in your store, Growdhi AI sends a <b>Shopify Customer Created</b> event to Klaviyo with the customer's email and their Shopify customer ID. Klaviyo saves the ID on the profile as <code>shopify_customer_id</code>, so you can use it in Klaviyo segments, flows and personalisation. It replaces the Shopify Flow "Customer created → Klaviyo: Track event" that some stores built by hand, so you can switch that Flow off once this is live.</p>
+<p>Customers who signed up before can be updated in one go from the Klaviyo page (see <a href="#klaviyo-existing">Step 4</a>).</p>
+<p><b>Prerequisites:</b></p>
+<ul>
+  <li>The <b>Klaviyo app</b> from the Shopify App Store, installed and connected to your Klaviyo account.</li>
+  <li>Your Klaviyo <b>public API key</b> (also called site ID): 6 characters, from Klaviyo › <b>Settings › API keys</b>. Not a private key (those start with <code>pk_</code>).</li>
+</ul>
+<p>Klaviyo customer sync isn't an AI widget, so it doesn't count in "n of 3 live" on the app's home page. Its card is the last one there.</p>
+
+<h3 id="klaviyo-customization">Customization</h3>
+<p>Growdhi AI adds to what the native Klaviyo app for Shopify does, to meet our business requirements. The main addition is the <b>Shopify customer ID</b> in the data sent to Klaviyo, saved on each profile as <code>shopify_customer_id</code>. With the customer ID in your Klaviyo dashboard, you can use it for:</p>
+<ul>
+  <li>Customer identification</li>
+  <li>Customer segmentation</li>
+  <li>Custom flows and automation</li>
+  <li>Audience targeting</li>
+  <li>Reporting and other custom business workflows</li>
+</ul>
+
+<h3 id="klaviyo-embeds">Step 1: Turn on Klaviyo and Growdhi Klaviyo sync in your theme</h3>
+<div class="path"><b>Path:</b> Growdhi AI › <b>Klaviyo customer sync</b> card › step 1</div>
+<p>Two app embeds must be on in your live theme:</p>
+<ul>
+  <li><b>Klaviyo Onsite Javascript</b>, Klaviyo's own embed. It shows that Klaviyo is set up on the store.</li>
+  <li><b>Growdhi Klaviyo sync</b>, Growdhi's embed. It tells Growdhi which Klaviyo account your store uses, so customers only go to your own account.</li>
+</ul>
+<ol>
+  <li>If Klaviyo isn't installed, click <b>Get Klaviyo</b> and install it from the App Store.</li>
+  <li>Click <b>Open theme editor</b>. In <b>App embeds</b>, switch on <b>Klaviyo Onsite Javascript</b> and click <b>Save</b>.</li>
+  <li>Click <b>Turn on in theme</b> next to Growdhi Klaviyo sync. The theme editor opens with it switched on; click <b>Save</b>.</li>
+  <li>Come back to the app tab and click <b>Check again</b>. Step 1 ticks: <b>Klaviyo and Growdhi Klaviyo sync embeds on</b>.</li>
+</ol>
+<figure>
+  <img src="images/44-klaviyo-theme-embeds.png" alt="Theme editor, App embeds: Growdhi Klaviyo sync and Klaviyo Onsite Javascript switched on">
+  <figcaption>Theme editor › App embeds: (1) <b>Growdhi Klaviyo sync</b> and (2) <b>Klaviyo Onsite Javascript</b>, both on. Click <b>Save</b> after switching them on.</figcaption>
+</figure>
+
+<h3 id="klaviyo-key">Step 2: Add your Klaviyo public key</h3>
+<div class="path"><b>Path:</b> Klaviyo customer sync card › step 2</div>
+<p>Growdhi only saves the key of the Klaviyo account your store uses. It learns that account from your storefront, so open your store once after Step 1.</p>
+<ol>
+  <li>If the step says <b>Open your store once</b>, click <b>Open your store</b>. A page of your live store opens in a new tab, and that's all it needs. Come back and click <b>Check again</b>.</li>
+  <li>The step now shows <b>Klaviyo account on your store: …</b> with that account's key already filled in. Check that it matches Klaviyo › Settings › API keys › <b>Public API key</b>.</li>
+  <li>Click <b>Verify and save</b>. Growdhi checks the key with Klaviyo and saves it. The step shows <b>Public key verified</b>.</li>
+</ol>
+<figure>
+  <img src="images/45-klaviyo-not-seen.png" alt="Klaviyo customer sync step 2 with the Open your store once warning, Open your store and Check again">
+  <figcaption>Before Growdhi has seen your store: <b>Open your store once</b>. Open your store, then click <b>Check again</b>.</figcaption>
+</figure>
+<figure>
+  <img src="images/46-klaviyo-key.png" alt="Klaviyo customer sync step 2: Klaviyo account on your store YaRKQU, key filled in, Verify and save">
+  <figcaption>Your store's Klaviyo account is shown and its key is filled in. Click <b>Verify and save</b>.</figcaption>
+</figure>
+<div class="note"><b>The key is case-sensitive.</b> A key Klaviyo doesn't know, or one from another Klaviyo account, isn't saved, and the step says why. If your store moves to another Klaviyo account later, the card shows <b>Key isn't your store's</b> and stops sending until you save the new account's key.</div>
+
+<h3 id="klaviyo-switch">Step 3: Switch Klaviyo customer sync on</h3>
+<div class="path"><b>Path:</b> Klaviyo customer sync card › step 3</div>
+<ol>
+  <li>Switch <b>Klaviyo customer sync</b> on. The badge turns <span class="badge live">Live</span>, and the card closes to its header with <b>Configure</b> and <b>Setup complete</b>.</li>
+  <li><b>Klaviyo</b> now shows in the app's left menu.</li>
+</ol>
+<figure>
+  <img src="images/47-klaviyo-switch.png" alt="Klaviyo customer sync with steps 1 and 2 done and the switch in step 3">
+  <figcaption>Steps 1 and 2 done. Switch it on in step 3: new customers are sent to Klaviyo from then on.</figcaption>
+</figure>
+<figure>
+  <img src="images/48-klaviyo-live.png" alt="Klaviyo customer sync card: Live, Configure, Setup complete and the switch on">
+  <figcaption>Set up: <b>Live</b>, with <b>Configure</b> (opens the Klaviyo page), <b>Setup complete</b> (shows the steps again) and the switch.</figcaption>
+</figure>
+
+<h3 id="klaviyo-existing">Step 4: Update existing customers (optional)</h3>
+<div class="path"><b>Path:</b> Growdhi AI › <b>Klaviyo</b> (left menu), or <b>Configure</b> on the card</div>
+<p>New customers are sent as they sign up. To add <code>shopify_customer_id</code> to customers who signed up before, click <b>Update existing customers</b> on the Klaviyo page. It runs in the background, so you can leave the page; no event is sent for these customers, and customers without an email are skipped. The page shows progress, and <b>Continue</b> if it was paused (for example by an app update). You can run it again at any time; it doesn't create duplicates.</p>
+<figure>
+  <img src="images/49-klaviyo-page.png" alt="Klaviyo page: Klaviyo customer sync Live, Existing customers with Update existing customers, Status panel All set">
+  <figcaption>The Klaviyo page: the setup card, <b>Existing customers</b>, and on the right the Status panel: Klaviyo app embed, your store's Klaviyo account, Public key, Customer emails, New customers and Existing customers.</figcaption>
+</figure>
+
+<h3 id="klaviyo-check">Check it in Klaviyo</h3>
+<div class="path"><b>Path:</b> Klaviyo › Audience › <b>Profiles</b> › the customer's profile</div>
+<p>After a shopper registers on your store, their Klaviyo profile has the Shopify customer ID, usually within a minute.</p>
+<ol>
+  <li>Register a test customer on your store (Account › create an account), or add a customer with an email in Shopify admin › <b>Customers</b>.</li>
+  <li>In Klaviyo, open <b>Audience › Profiles</b>. The new customer is at the top of the list; click their email.</li>
+  <li>On the <b>Details</b> tab, under <b>Custom properties</b>: <b>shopify_customer_id</b> holds the customer's Shopify ID. It's the same number as at the end of the customer's address in Shopify admin (<code>…/customers/31434585178306</code>).</li>
+  <li>On the <b>Activity log</b> tab: the <b>Shopify Customer Created</b> event, at the time the customer registered.</li>
+</ol>
+<figure>
+  <img src="images/50-klaviyo-profile-property.png" alt="Klaviyo profile, Details tab: Custom properties with shopify_customer_id 31434585178306">
+  <figcaption>The new customer's Klaviyo profile › Details: (1) <b>shopify_customer_id</b> under Custom properties, with the Shopify customer ID as its value. (The email is hidden here.)</figcaption>
+</figure>
+<figure>
+  <img src="images/51-klaviyo-profile-activity.png" alt="Klaviyo profile, Activity log tab: Shopify Customer Created event">
+  <figcaption>The same profile › Activity log: (1) the <b>Shopify Customer Created</b> event Growdhi AI sent when the customer registered.</figcaption>
+</figure>
+<div class="note"><b>Not there?</b> Check the Klaviyo page's Status panel: <b>New customers</b> must say <b>Sending</b>, and <b>Customer emails</b> <b>Allowed</b>. Customers created while the sync was off, or before it was set up, aren't sent; use <a href="#klaviyo-existing">Update existing customers</a> for them. In Klaviyo you can also find the event under <b>Analytics › Metrics › Shopify Customer Created</b>.</div>
+
+<h3 id="klaviyo-help">Troubleshooting</h3>
+<table>
+  <tr><th style="width:30%">Badge or message</th><th style="width:30%">Cause</th><th>Fix</th></tr>
+  <tr><td><b>Klaviyo embed off</b> / <b>Sync embed off</b></td><td>Klaviyo Onsite Javascript or Growdhi Klaviyo sync is off in the live theme (for example after publishing another theme)</td><td>Turn it on in the theme editor (Step 1), Save, then <b>Check again</b>.</td></tr>
+  <tr><td><b>Open your store once</b></td><td>Growdhi hasn't seen Klaviyo on your storefront yet</td><td>Check both embeds are on and saved, click <b>Open your store</b>, then <b>Check again</b>.</td></tr>
+  <tr><td><b>Key not recognised</b></td><td>Klaviyo doesn't know the key (typo or wrong case)</td><td>Copy the <b>Public API key</b> again from Klaviyo › Settings › API keys.</td></tr>
+  <tr><td><b>Key isn't your store's</b></td><td>The key belongs to another Klaviyo account than the one on your store</td><td>Use the key shown as <b>Klaviyo account on your store</b>.</td></tr>
+  <tr><td><b>Off</b></td><td>Switched off</td><td>Switch it on. While it's off no customers are sent; the key stays saved.</td></tr>
+</table>
+<p class="footer">Growdhi AI for Shopify · Setup and User Guide · v2.0</p>
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<script>
+(function () {
+  var main = document.querySelector("main");
+  var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60); };
+  var used = {};
+  document.querySelectorAll("main [id]").forEach(function (e) { used[e.id] = true; });
+  var chapters = [];
+  Array.prototype.forEach.call(main.querySelectorAll("h2, h3"), function (h) {
+    if (!h.id) { var base = slug(h.textContent) || "section", id = base, i = 2; while (used[id]) id = base + "-" + i++; h.id = id; used[id] = true; }
+    if (h.tagName === "H2") chapters.push({ h: h, subs: [] });
+    else if (chapters.length) chapters[chapters.length - 1].subs.push(h);
+  });
+
+  // Sidebar
+  var list = document.getElementById("navList");
+  chapters.forEach(function (c) {
+    var li = document.createElement("li"); li.className = "ch";
+    var m = c.h.textContent.match(/^(\d+)\.\s*(.*)$/);
+    var a = document.createElement("a"); a.href = "#" + c.h.id;
+    a.innerHTML = '<span class="n"></span><span class="t"></span>';
+    a.querySelector(".n").textContent = m ? m[1] : "•";
+    a.querySelector(".t").textContent = m ? m[2] : c.h.textContent;
+    li.appendChild(a);
+    var ol = document.createElement("ol"); ol.className = "subs";
+    c.subs.forEach(function (s) { var sl = document.createElement("li"), sa = document.createElement("a"); sa.href = "#" + s.id; sa.textContent = s.textContent; sl.appendChild(sa); ol.appendChild(sl); });
+    li.appendChild(ol); list.appendChild(li); c.li = li;
+  });
+
+  // Previous / next at the end of each chapter
+  chapters.forEach(function (c, i) {
+    var end = chapters[i + 1] ? chapters[i + 1].h : main.querySelector(".footer");
+    var nav = document.createElement("nav"); nav.className = "chapter-nav"; nav.setAttribute("aria-label", "Chapter navigation");
+    var link = function (t, cls, label) { var a = document.createElement("a"); a.href = "#" + t.h.id; a.className = cls; a.innerHTML = "<small></small><span></span>"; a.querySelector("small").textContent = label; a.querySelector("span").textContent = t.h.textContent; return a; };
+    if (chapters[i - 1]) nav.appendChild(link(chapters[i - 1], "prev", "← Previous"));
+    if (chapters[i + 1]) nav.appendChild(link(chapters[i + 1], "next", "Next →"));
+    if (nav.children.length && end) end.parentNode.insertBefore(nav, end);
+  });
+
+  // Active section, breadcrumb and progress
+  var heads = chapters.reduce(function (a, c) { return a.concat([c.h], c.subs); }, []);
+  var crumb = document.getElementById("crumb"), bar = document.getElementById("progress"), toTop = document.getElementById("toTop");
+  var current = null;
+  function update() {
+    var y = window.scrollY + 90, active = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top + window.scrollY <= y) active = h; });
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+    toTop.classList.toggle("show", window.scrollY > 600);
+    if (active === current) return; current = active;
+    var ch = null;
+    chapters.forEach(function (c) { if (c.h === active || c.subs.indexOf(active) >= 0) ch = c; });
+    chapters.forEach(function (c) { c.li.classList.toggle("active", c === ch); if (!filter.value) c.li.classList.toggle("open", c === ch); });
+    list.querySelectorAll(".subs a").forEach(function (a) { a.classList.toggle("active", active && a.getAttribute("href") === "#" + active.id); });
+    crumb.innerHTML = "";
+    if (ch) { var b = document.createElement("b"); b.textContent = ch.h.textContent; crumb.appendChild(b); if (active !== ch.h) crumb.appendChild(document.createTextNode(" › " + active.textContent)); }
+    var sel = list.querySelector(".subs a.active") || (ch && ch.li.firstChild);
+    if (sel && !document.body.classList.contains("nav-open")) { var r = sel.getBoundingClientRect(), side = document.getElementById("sidenav"); if (r.top < 70 || r.bottom > window.innerHeight - 20) side.scrollTop += r.top - window.innerHeight / 2; }
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }, { passive: true });
+  window.addEventListener("resize", update);
+
+  // Filter
+  var filter = document.getElementById("navFilter"), empty = document.getElementById("navEmpty");
+  filter.addEventListener("input", function () {
+    var q = filter.value.trim().toLowerCase(), any = false;
+    chapters.forEach(function (c) {
+      var chHit = c.h.textContent.toLowerCase().indexOf(q) >= 0, subHit = false;
+      c.li.querySelectorAll(".subs li").forEach(function (li) { var hit = !q || chHit || li.textContent.toLowerCase().indexOf(q) >= 0; li.style.display = hit ? "" : "none"; if (hit && q) subHit = true; });
+      var show = !q || chHit || subHit; c.li.style.display = show ? "" : "none"; if (show) any = true;
+      c.li.classList.toggle("open", q ? show : c.li.classList.contains("active"));
+    });
+    empty.style.display = any ? "none" : "block";
+  });
+
+  // Phone menu
+  var btn = document.querySelector(".menu-btn");
+  function setNav(open) { document.body.classList.toggle("nav-open", open); btn.setAttribute("aria-expanded", String(open)); }
+  btn.addEventListener("click", function () { setNav(!document.body.classList.contains("nav-open")); });
+  document.getElementById("scrim").addEventListener("click", function () { setNav(false); });
+  document.getElementById("sidenav").addEventListener("click", function (e) { if (e.target.closest("a")) setNav(false); });
+
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0 }); });
+
+  // Click a screenshot to enlarge it
+  var box = document.getElementById("lightbox"), big = box.querySelector("img");
+  main.addEventListener("click", function (e) { var img = e.target.closest("figure img"); if (!img) return; big.src = img.src; big.alt = img.alt; box.classList.add("open"); });
+  box.addEventListener("click", function () { box.classList.remove("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { box.classList.remove("open"); setNav(false); } });
+
+  update();
+})();
+</script>
+</body>
+</html>
