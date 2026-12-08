@@ -1049,7 +1049,7 @@
 </table>
 
 <h3 id="ga4-impressions">Store and checkout events</h3>
-<p>Sent by the <b>Growdhi GA4 events</b> app embed on every store page (no widget needed), and by the <b>Growdhi custom pixel</b> in checkout (see <a href="#ga4-step-4">Steps 4 and 5</a>). Every event carries <code>client_id</code>, <code>user_id</code>, <code>user_type</code> and <code>page_type</code>.</p>
+<p>Sent by the <b>Growdhi GA4 events</b> app embed on every store page (no widget needed), and by the <b>Growdhi custom pixel</b> in checkout. With the pixel set to <b>Straight to GA4</b>, it also sends <code>sign_up</code>, <code>sign_up_success</code> and <code>login_success</code> to GA4 (don't also send those three with a GA4 tag in GTM, or they count twice) (see <a href="#ga4-step-4">Steps 4 and 5</a>). Every event carries <code>client_id</code>, <code>user_id</code>, <code>user_type</code> and <code>page_type</code>.</p>
 <table>
   <tr><th style="width:28%">Event</th><th style="width:34%">When it's sent</th><th>Parameters</th></tr>
   <tr><td><code>view_item_list</code></td><td>Products in a list come into view (theme lists, sliders, AI Search, ShopGenie); once per product per page</td><td><code>search_term</code>, <code>ai_tool</code>, <code>ecommerce</code>: list ID and name, <code>items</code></td></tr>
@@ -1058,8 +1058,7 @@
   <tr id="ga4-scroll"><td><code>scroll_interaction</code></td><td>The page is scrolled 25%, 50%, 75% and 100%</td><td><code>scroll_percentage</code>, <code>web_country</code></td></tr>
   <tr id="ga4-header-footer"><td><code>sticky_options</code></td><td>A header option is clicked: logo, search, account, cart</td><td><code>cta_text</code>, <code>web_country</code></td></tr>
   <tr><td><code>footer_menu</code></td><td>A footer link is clicked</td><td><code>category</code> (column heading), <code>cta_text</code>, <code>web_country</code></td></tr>
-  <tr id="ga4-sign-up"><td><code>sign_up</code></td><td>The create-account form is sent, or a Create account link is clicked</td><td><code>cta_text</code>, <code>web_country</code></td></tr>
-  <tr><td><code>sign_up_success</code>, <code>login_success</code></td><td>The shopper is logged in after signing up / after logging in</td><td><code>web_country</code></td></tr>
+  <tr><td><code>sign_up_success</code>, <code>login_success</code></td><td>The shopper comes back to the store logged in: <code>sign_up_success</code> when the account was created in the last 30 minutes (the app checks, so it works with Shopify's new customer accounts, where Sign in also creates accounts), else <code>login_success</code></td><td><code>web_country</code></td></tr>
   <tr id="ga4-breadcrumb"><td><code>breadcrumb_interaction</code></td><td>A breadcrumb link is clicked</td><td><code>cta_text</code>, <code>web_country</code></td></tr>
   <tr id="ga4-navigation"><td><code>navigation_menu</code></td><td>A header menu or menu drawer link is clicked</td><td><code>category</code>, <code>sub_category</code>, <code>cta_text</code>, <code>web_country</code></td></tr>
   <tr id="ga4-filter"><td><code>filter_selection</code></td><td>A filter value is picked on a collection or search page</td><td><code>category</code> (filter group), <code>cta_text</code>, <code>web_country</code></td></tr>
