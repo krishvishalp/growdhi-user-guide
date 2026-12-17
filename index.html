@@ -920,8 +920,9 @@
 <ul>
   <li><b>On</b> (the default): the GA4 events below are sent from your store pages. Each widget's own events (AI Smart Search, ShopGenie, AI Product Slider) are sent only while that widget is on and live, so a widget that's switched off sends nothing.</li>
   <li><b>Off</b>: no Growdhi GA4 event is sent from your store pages, neither the GA4 events embed's (product lists, product and cart views, add to cart, …) nor any widget's. The widgets themselves keep working.</li>
-  <li><b>Checkout events</b> come from the Growdhi custom pixel, which the switch can't reach (Shopify runs it apart from the app). To stop them too, disconnect the pixel in Shopify admin › Settings › Customer events.</li>
+  <li><b>Checkout events</b> come from the Growdhi custom pixel, which the switch can't reach (Shopify runs it apart from the app). They keep working until you disconnect the pixel by hand, see the note below.</li>
 </ul>
+<div class="warn"><b>Switching GA4 events off does not stop the checkout events.</b> The Growdhi custom pixel runs in Shopify's own sandbox, apart from the app, so the switch can't reach it. Even with GA4 events off, the pixel keeps sending checkout start, guest checkout, shipping, payment and purchase events. To stop them, disconnect the pixel yourself: Shopify admin › Settings › Customer events › <b>Growdhi AI events</b> › <b>Disconnect</b>. To start them again, connect it again (the pixel code stays saved there, or paste it from the card).</div>
 <figure>
   <img src="images/59-ga4-card-off.png" alt="GA4 events card switched off: badge Off, a blue banner saying no Growdhi GA4 event is sent from store pages and that the checkout pixel isn't affected, Store pages Paused">
   <figcaption>Switched off: <b>(1)</b> the switch, <b>(2)</b> the banner. Store pages pause; the checkout pixel keeps sending until you disconnect it in Customer events.</figcaption>
@@ -1077,6 +1078,7 @@
 
 <h3 id="ga4-impressions">Store and checkout events</h3>
 <p>Sent by the <b>Growdhi GA4 events</b> app embed on every store page (no widget needed), and by the <b>Growdhi custom pixel</b> in checkout. With the pixel set to <b>Straight to GA4</b>, it also sends <code>sign_up</code>, <code>sign_up_success</code> and <code>login_success</code> to GA4 (don't also send those three with a GA4 tag in GTM, or they count twice) (see <a href="#ga4-step-4">Steps 4 and 5</a>). Every event carries <code>client_id</code>, <code>user_id</code>, <code>user_type</code> and <code>page_type</code>.</p>
+<div class="warn"><b>If an event isn't working, it needs customizing for your theme.</b> These events read your store's pages, so a theme with its own customizations (custom product cards, a changed cart or cart drawer, a custom menu, banners, filters or checkout buttons) can stop some of them from being sent.</div>
 <table>
   <tr><th style="width:28%">Event</th><th style="width:34%">When it's sent</th><th>Parameters</th></tr>
   <tr><td><code>view_item_list</code></td><td>Products in a list come into view (theme lists, sliders, AI Search, ShopGenie); once per product per page</td><td><code>search_term</code>, <code>ai_tool</code>, <code>ecommerce</code>: list ID and name, <code>items</code></td></tr>
