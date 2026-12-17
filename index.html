@@ -490,15 +490,15 @@
 <p>The AI search bar sits where your theme's search was. Shoppers click it and type naturally; suggestions, brands and matching products appear as they type.</p>
 <figure>
   <img src="images/20-store-search-bar.png" alt="Storefront header with the Growdhi AI search bar">
-  <figcaption>Desktop: the AI search bar in the header, with animated placeholder examples and a microphone for voice search.</figcaption>
+  <figcaption>Desktop: the AI search bar in the header, with animated placeholder examples (<i>"Search for Fruits…"</i>, <i>"Biscuits…"</i>) and a microphone for voice search.</figcaption>
 </figure>
 <figure>
-  <img src="images/21-store-search-typing.png" alt="Typing jacket shows suggestions, brands and products">
-  <figcaption>Typing <i>"jacket"</i>: suggestions (Synthetic, Soft Shell, Down jackets…), brands and matching products, each with brand and SKU.</figcaption>
+  <img src="images/21-store-search-typing.png" alt="Typing tea shows suggestions, the brand Tata Tea and matching tea products">
+  <figcaption>Typing <i>"tea"</i>: suggestions (Tea, tea under USD 60…), the brand (Tata Tea) and matching products, each with brand and SKU.</figcaption>
 </figure>
 <figure>
   <img src="images/22-store-search-results.png" alt="AI search results page with filters">
-  <figcaption>Pressing Enter opens the AI results page: an explanation of the results, filters for category, brand and price, sorting, and product cards with Add to Cart.</figcaption>
+  <figcaption>Pressing Enter opens the AI results page: an explanation of the results, filters for category, brand, price and colour, sorting, and product cards with ratings, weights and Add to Cart.</figcaption>
 </figure>
 <figure class="pair">
   <img src="images/23-store-search-mobile.png" alt="Phone: search icon in the header">
@@ -527,7 +527,7 @@
 <p class="chapter-lead">Growdhi ShopGenie: the AI shopping chat on every page, at checkout (Plus) and after the order.</p>
 
 <h3>Overview</h3>
-<p><b>ShopGenie</b> is a conversational shopping assistant. It greets shoppers with suggestions, answers questions like <i>"hiking jackets under $200"</i> with product cards, and adds products to the cart; the theme's cart count and cart drawer update straight away. On Shopify Plus the chat also opens on the checkout page and on the thank-you page after the order.</p>
+<p><b>ShopGenie</b> is a conversational shopping assistant. It greets shoppers with suggestions, answers questions like <i>"best tea under ₹200"</i> with product cards, and adds products to the cart; the theme's cart count and cart drawer update straight away. On Shopify Plus the chat also opens on the checkout page and on the thank-you page after the order.</p>
 <p><b>Prerequisites:</b> the ShopGenie API key and API base URL from the Growdhi team.</p>
 <div class="note" id="chat-everywhere"><b>Good to know, everywhere the chat shows</b> (store pages, checkout and the thank-you page):
   <ul>
@@ -590,8 +590,8 @@
   <figcaption>Checkout editor on the <b>Checkout</b> page: <b>Apps</b> (top left) and, under <b>growdhi-ai-extension</b>, <b>ShopGenie chat</b> with its <b>+</b>.</figcaption>
 </figure>
 <figure>
-  <img src="images/31-checkout-chat.png" alt="ShopGenie chat open on the checkout page with product cards">
-  <figcaption>What buyers see at checkout: ShopGenie at the bottom right, with product cards and <b>Add to Cart</b>.</figcaption>
+  <img src="images/31-checkout-chat.png" alt="Checkout page with the ShopGenie chat open: greeting and suggestions">
+  <figcaption>What buyers see at checkout: (1) the ShopGenie chat at the bottom right, with the cart count in its header, (2) suggestions such as <i>"Best tea under ₹200"</i>.</figcaption>
 </figure>
 <p><b>Add it to the Thank you page:</b></p>
 <ol>
@@ -599,9 +599,22 @@
   <li>Click the <b>+</b> next to <b>ShopGenie chat</b> (3) and choose <b>Thank you</b>.</li>
   <li>Click <b>Save</b>. The chat shows at the bottom right (4).</li>
 </ol>
+<p><b>What buyers see after the order</b>, step by step:</p>
 <figure>
-  <img src="images/43-thankyou-chat-plus.png" alt="Checkout editor on the Thank you page with ShopGenie chat open">
-  <figcaption>Thank you page: (1) <b>Apps</b>, (2) the <b>Thank you</b> page, (3) <b>ShopGenie chat</b>, (4) the chat after the order, asking how the assistant helped.</figcaption>
+  <img src="images/43-thankyou-chat-plus.png" alt="Thank-you page with the ShopGenie chat asking How was your experience with the assistant">
+  <figcaption>Step 1: (1) on the thank-you page the ShopGenie chat is at the bottom right, (2) it asks <b>How was your experience with the assistant?</b> with five stars.</figcaption>
+</figure>
+<figure>
+  <img src="images/44-thankyou-chat-rating.png" alt="Thank-you page chat with three stars selected">
+  <figcaption>Step 2: (1) the buyer picks a star rating.</figcaption>
+</figure>
+<figure>
+  <img src="images/45-thankyou-chat-what-went-wrong.png" alt="Thank-you page chat asking What went wrong with reasons and Submit">
+  <figcaption>Step 3: for a low rating the chat asks <b>What went wrong?</b>: (1) the buyer ticks a reason and can add a comment, (2) <b>Submit</b>.</figcaption>
+</figure>
+<figure>
+  <img src="images/46-thankyou-chat-thanks.png" alt="Thank-you page chat showing Thanks for your feedback">
+  <figcaption>Step 4: (1) <b>Thanks for your feedback.</b> The answer is saved once per order.</figcaption>
 </figure>
 <div class="note"><b>Add it to both pages.</b> Each page is added and saved on its own; the Dashboard step ticks once the chat has been seen on both.</div>
 
@@ -656,9 +669,9 @@
   <figcaption>The ShopGenie launcher sits at the bottom right of every page and moves up above sticky Add to cart bars and cookie banners (left). Clicking it opens the chat with a greeting and suggestions (right).</figcaption>
 </figure>
 <figure class="pair">
-  <img src="images/26-store-chat-answer.png" alt="ShopGenie answering hiking jackets under $200">
+  <img src="images/26-store-chat-answer.png" alt="ShopGenie answering best tea under ₹200">
   <img src="images/27-store-chat-products.png" alt="ShopGenie product cards with Add to Cart">
-  <figcaption>Asking <i>"Show me hiking jackets under $200"</i>: a written answer (left), then product cards with colour, size and <b>Add to Cart</b>, plus follow-up suggestions (right).</figcaption>
+  <figcaption>Asking <i>"Best tea under ₹200"</i>: a written answer (left), then product cards with rating, weight options and <b>Add to Cart</b>, plus follow-up suggestions (right).</figcaption>
 </figure>
 <figure class="phone">
   <img src="images/28-store-chat-mobile.png" alt="ShopGenie full screen on a phone">
@@ -896,7 +909,7 @@
 <!-- ============================================================ -->
 <h2 id="ga4">7. Google Analytics 4 (GA4) Event Tracking</h2>
 <p>Growdhi AI widgets automatically send Google Analytics 4 (GA4) events to help measure shopper engagement, widget performance and customer interactions. They show how shoppers use the AI features across your store: AI Smart Search, ShopGenie and the AI Product Sliders.</p>
-<p>The events come from two places, shown as two lanes on the Dashboard's <b>GA4 events</b> card:</p>
+<p>The events come from two places, shown as two rows on the Dashboard's <b>GA4 events</b> card:</p>
 <ul>
   <li><b>Store pages</b>: the <b>Growdhi GA4 events</b> app embed (product lists, product and cart views, cart changes, the Checkout button, banners, menus, filters, scrolling…) and each widget (AI Smart Search, ShopGenie, AI Product Slider) add their events to the store page's data layer (<code>window.dataLayer</code>). The Google Tag Manager (GTM) in your theme picks them up and sends them to your GA4 property.</li>
   <li><b>Checkout</b>: the <b>Growdhi custom pixel</b>, which you paste once in Shopify, sends checkout start, guest checkout, shipping, payment and purchase, either to your GTM container or straight to GA4.</li>
@@ -910,7 +923,7 @@
   <li><b>Checkout events</b> come from the Growdhi custom pixel, which the switch can't reach (Shopify runs it apart from the app). To stop them too, disconnect the pixel in Shopify admin › Settings › Customer events.</li>
 </ul>
 <figure>
-  <img src="images/59-ga4-card-off.png" alt="GA4 events card switched off: badge Off, a blue banner saying no Growdhi GA4 event is sent from store pages and that the checkout pixel isn't affected, Store pages lane Paused">
+  <img src="images/59-ga4-card-off.png" alt="GA4 events card switched off: badge Off, a blue banner saying no Growdhi GA4 event is sent from store pages and that the checkout pixel isn't affected, Store pages Paused">
   <figcaption>Switched off: <b>(1)</b> the switch, <b>(2)</b> the banner. Store pages pause; the checkout pixel keeps sending until you disconnect it in Customer events.</figcaption>
 </figure>
 <p>The card's badge shows:</p>
@@ -925,15 +938,15 @@
 
 <h3 id="ga4-card">The GA4 events card</h3>
 <div class="path"><b>Path:</b> Growdhi AI › Dashboard › <b>GA4 events</b> card</div>
-<p>Under its header (badge and switch) the card has two lanes side by side, each listing the events it sends:</p>
+<p>Under its header (badge and switch) the card has two rows, one under the other: <b>Store pages</b> and <b>Checkout</b>. Each row has a status badge and the same <b>Show</b> / <b>Hide</b> button. A row opens by itself while it still needs something from you, and stays closed once it's done; click <b>Show</b> any time to see it again. Open, each row also lists the events it sends.</p>
 <ul>
-  <li><b>Store pages</b>: <b>Sending</b> once the app embed is on and GTM was found in your theme (or the theme couldn't be read). Otherwise it says what's missing, with <b>Turn on in theme</b> when the embed is off.</li>
-  <li><b>Checkout</b>: <b>Not set up</b> until you save a GTM container ID or GA4 Measurement ID, then <b>Code ready</b>. It never turns green: Shopify doesn't tell apps whether a custom pixel was added, so the app can only say the code is ready. <b>Set up</b> opens the three pixel steps (see <a href="#ga4-purchase">Purchases and the Growdhi custom pixel</a>).</li>
+  <li><b>Store pages</b> is a short checklist read from your live theme: <b>Growdhi GA4 events app embed</b>, <b>GTM script in &lt;head&gt;</b> and <b>GTM noscript after &lt;body&gt;</b>. A green tick means it's there (with the file and GTM container ID it was found in); an amber ! means it's missing, with the button that fixes it. <b>Check again</b> in the row's header reads your theme again. The badge says <b>Sending</b> once the embed is on and GTM is found, otherwise <b>Embed off</b>, <b>No GTM found</b> or <b>Body code missing</b>.</li>
+  <li><b>Checkout</b> has two steps: choose where the events go and get the code, then add it in Shopify. The badge is <b>Not set up</b> until you save a GTM container ID or GA4 Measurement ID, then <b>Code ready</b>. It never turns green: Shopify doesn't tell apps whether a custom pixel was added, so the app can only say the code is ready.</li>
 </ul>
-<p><b>Check for GTM in your theme.</b> The store-page events wait in the data layer until GTM reads them, so the card looks for Google Tag Manager in your live theme's <code>layout/theme.liquid</code> and the snippets it loads:</p>
+<p><b>Check for GTM in your theme.</b> The store-page events wait in the data layer until GTM reads them, so the app looks for both parts of Google Tag Manager's code in your live theme's <code>layout/theme.liquid</code> and the snippets it loads:</p>
 <ul>
-  <li><b>Found</b>: "Google Tag Manager found in <i>file</i>: GTM-…". If your checkout pixel sends to a different GTM container, a note says so: use the same container in both, or add the GA4 event tag to both.</li>
-  <li><b>Not found</b>: "Google Tag Manager isn't in your theme.liquid", with <b>Show how to add GTM</b>: enter your container ID (filled in from the pixel's), copy Google's <b>Head code</b> (paste it right after <code>&lt;head&gt;</code>) and <b>Body code</b> (right after <code>&lt;body&gt;</code>), open <code>layout/theme.liquid</code> from the link (Online Store › Themes › Edit code), save the file, then click <b>Check again</b>. The app never edits theme files itself. If GTM comes from an app (for example a tag manager app), it isn't in the theme's files: you can ignore this message.</li>
+  <li><b>Found</b>: the line shows the file and the container ID. If your checkout pixel sends to a different GTM container, a note says so: use the same container in both, or add the GA4 event tag to both.</li>
+  <li><b>Missing</b>: the missing line has an <b>Open theme.liquid</b> button (Online Store › Themes › Edit code) and, right under the checklist, the code to paste: only the part that's missing, with its own <b>Copy</b> button. The head code goes right after <code>&lt;head&gt;</code>, the body code right after <code>&lt;body&gt;</code>. If the app has your container ID (found in your theme, or the one your checkout pixel uses) it's already in the code; otherwise enter it first. Save the file, then click <b>Check again</b>. The app never edits theme files itself. If GTM comes from an app (for example a tag manager app), it isn't in the theme's files: you can ignore this.</li>
   <li><b>Couldn't read</b>: the theme's code couldn't be read; <b>Check again</b> later.</li>
 </ul>
 
@@ -941,62 +954,76 @@
 <p>Everything is on the Dashboard's <b>GA4 events</b> card (Shopify admin › Apps › <b>Growdhi AI</b> › <b>Dashboard</b>). Do the steps in this order; each picture shows the card at that step.</p>
 <ol>
   <li><a href="#ga4-step-1">Turn on the app embed</a></li>
-  <li><a href="#ga4-step-2">Add Google Tag Manager to your theme</a> (only if the card says GTM not found)</li>
+  <li><a href="#ga4-step-2">Add the Google Tag Manager code to your theme</a> (only for the part the card says is missing)</li>
   <li><a href="#ga4-step-3">Check that store pages are live</a></li>
   <li><a href="#ga4-step-4">Choose where the checkout events go</a></li>
   <li><a href="#ga4-step-5">Copy the pixel code and add it in Shopify</a></li>
 </ol>
 
 <h4 id="ga4-step-1">Step 1: Turn on the app embed</h4>
-<p>A new install shows <b>Embed off in theme</b>. Click <b>Turn on in theme</b>: the theme editor opens on <b>App embeds</b> with <b>Growdhi GA4 events</b> switched on. Click <b>Save</b> there, then come back to the app.</p>
+<p>A new install shows <b>Embed off</b> in the Store pages row. Click <b>Turn on in theme</b>: the theme editor opens on <b>App embeds</b> with <b>Growdhi GA4 events</b> switched on. Click <b>Save</b> there, then come back to the app and click <b>Check again</b>.</p>
 <figure>
-  <img src="images/52-ga4-card-embed-off.png" alt="GA4 events card with the badge Embed off in theme and a Turn on in theme button in the Store pages lane">
-  <figcaption><b>(1)</b> The badge says the app embed is off in your live theme. <b>(2)</b> <b>Turn on in theme</b> opens the theme editor with the embed switched on: click <b>Save</b> there.</figcaption>
+  <img src="images/52-ga4-card-embed-off.png" alt="Store pages row with the badge Embed off: the Growdhi GA4 events app embed line is amber and marked 1, its Turn on in theme button is marked 2 and Check again in the row header is marked 3">
+  <figcaption><b>(1)</b> The app embed line is amber: it's off in your live theme. <b>(2)</b> <b>Turn on in theme</b> opens the theme editor with the embed switched on: click <b>Save</b> there. <b>(3)</b> <b>Check again</b> in the row's header.</figcaption>
 </figure>
 
-<h4 id="ga4-step-2">Step 2: Add Google Tag Manager to your theme (only if the card says GTM not found)</h4>
-<p>The card checks your live theme's <code>layout/theme.liquid</code> for GTM. If it isn't there, the badge says <b>GTM not found</b>. Click <b>Show how to add GTM</b>.</p>
+<h4 id="ga4-step-2">Step 2: Add the Google Tag Manager code to your theme (only what's missing)</h4>
+<p>The row checks your live theme's <code>layout/theme.liquid</code> for both parts of GTM's code. Anything missing shows an amber line and, under the checklist, the code to paste.</p>
 <figure>
-  <img src="images/53-ga4-card-gtm-not-found.png" alt="GA4 events card with the badge GTM not found, the Store pages lane saying Google Tag Manager isn't in your theme.liquid, and the buttons Show how to add GTM and Check again">
-  <figcaption><b>(1)</b> No GTM found in your theme. <b>(2)</b> <b>Show how to add GTM</b> opens the steps below. <b>(3)</b> <b>Check again</b> once you've added it. If an app adds GTM to your store, you can ignore this.</figcaption>
+  <img src="images/53-ga4-card-gtm-not-found.png" alt="Store pages row with the badge No GTM found: the GTM head and body lines are amber and marked 1, an Open theme.liquid button is marked 2 and the head code panel is marked 3">
+  <figcaption><b>(1)</b> Neither GTM part is in your theme. <b>(2)</b> <b>Open theme.liquid</b> opens the file in the theme code editor. <b>(3)</b> The code to paste, with <b>Copy</b>. If an app adds GTM to your store, you can ignore this.</figcaption>
 </figure>
 
 <ol>
-  <li>Enter your GTM container ID (filled in for you when your checkout pixel already uses GTM).</li>
-  <li>Click <b>Copy head code</b> and paste it in <code>theme.liquid</code> right after <code>&lt;head&gt;</code>.</li>
-  <li>Click <b>Copy body code</b> and paste it right after <code>&lt;body&gt;</code>.</li>
-  <li><b>Open theme.liquid</b> opens the file in your theme's code editor (Online Store › Themes › Edit code). Save the file, then click <b>Check again</b> on the card.</li>
+  <li>Click <b>Open theme.liquid</b> on the amber line. It opens the file in your live theme's code editor (a new tab, so the app stays open).</li>
+  <li>For <b>GTM script in &lt;head&gt;</b>: click <b>Copy head code</b> and paste it on the line right after <code>&lt;head&gt;</code>.</li>
+  <li>For <b>GTM noscript after &lt;body&gt;</b>: click <b>Copy body code</b> and paste it on the line right after <code>&lt;body&gt;</code> in the same file.</li>
+  <li>Save the file, then click <b>Check again</b> in the row's header.</li>
 </ol>
+<p>The Copy buttons stay greyed out until the code has a container ID: it's filled in from your theme or your checkout pixel, otherwise enter it in the field above the code. When only one part is missing, only that part's code is shown, as in this picture:</p>
 <figure>
-  <img src="images/54-ga4-gtm-guide.png" alt="The Add Google Tag Manager to your theme steps: the GTM container ID field, Copy head code, Copy body code and Open theme.liquid">
-  <figcaption><b>(1)</b> Your container ID, <b>(2)</b> the part for <code>&lt;head&gt;</code>, <b>(3)</b> the part for <code>&lt;body&gt;</code>, <b>(4)</b> the file to paste them in. <b>Show the code</b> under each button shows what you copy. The app never edits your theme itself.</figcaption>
+  <img src="images/54-ga4-gtm-guide.png" alt="Store pages row with the badge Body code missing: the GTM head line is green and marked 1, the GTM noscript line is amber and marked 2, and the body code with its Copy body code button is marked 3">
+  <figcaption><b>(1)</b> The head script is already in the theme (green, with its container ID). <b>(2)</b> The body noscript is missing: <b>Open theme.liquid</b>. <b>(3)</b> Only the body code is shown, already holding the theme's container ID, with <b>Copy body code</b>. The app never edits your theme itself.</figcaption>
 </figure>
 
 <h4 id="ga4-step-3">Step 3: Store pages are live</h4>
-<p>The badge turns <b>On</b> and the Store pages lane shows <b>Sending</b> with "Google Tag Manager found in layout/theme.liquid". The store-page events now reach your GTM; import the GTM file (see <a href="#ga4-gtm-import">GTM import</a>) so GTM sends them on to GA4.</p>
+<p>The Store pages badge turns <b>Sending</b> and all three lines are green. The store-page events now reach your GTM; import the GTM file (see <a href="#ga4-gtm-import">GTM import</a>) so GTM sends them on to GA4. The row then closes by itself next time; click <b>Show</b> to see it again.</p>
 <figure>
-  <img src="images/55-ga4-card-live.png" alt="GA4 events card switched on: badge On, Store pages lane green with Sending and Google Tag Manager found in layout/theme.liquid, Checkout lane Not set up with a Set up button">
-  <figcaption><b>(1)</b> Switched on and live. <b>(2)</b> GTM found in your theme. <b>(3)</b> Next: <b>Set up</b> the checkout pixel.</figcaption>
+  <img src="images/55-ga4-card-live.png" alt="GA4 events card: Store pages Sending with the embed, GTM head and GTM body lines all green; Checkout row Not set up">
+  <figcaption><b>(1)</b> <b>Sending</b>. <b>(2)</b> The app embed, the GTM head script and the GTM body noscript are all found. <b>(3)</b> Next: the Checkout row.</figcaption>
 </figure>
 
 <h4 id="ga4-step-4">Step 4: Choose where the checkout events go</h4>
-<p>Click <b>Set up</b> in the <b>Checkout</b> lane. Pick <b>Google Tag Manager</b> (the pixel sends to your GTM container; a GA4 event tag there passes the events on) or <b>Straight to GA4 (gtag.js)</b> (the pixel sends to GA4 itself, nothing to set up in GTM). Enter the container ID (<code>GTM-…</code>, at the top of your GTM container) or the Measurement ID (<code>G-…</code>, GA4 › Admin › Data streams › your web stream), then click <b>Save</b>.</p>
+<p>The <b>Checkout</b> row has two steps. In step 1, pick <b>Google Tag Manager</b> (the pixel sends to your GTM container; a GA4 event tag there passes the events on) or <b>Straight to GA4 (gtag.js)</b> (the pixel sends to GA4 itself, nothing to set up in GTM). Enter the container ID (<code>GTM-…</code>, at the top of your GTM container) or the Measurement ID (<code>G-…</code>, GA4 › Admin › Data streams › your web stream), then click <b>Save</b>. Before you save, <b>View code</b> shows the code that will be used.</p>
 <figure>
-  <img src="images/56-ga4-pixel-step1.png" alt="Set up the checkout pixel, step 1: Send the checkout events with Google Tag Manager or Straight to GA4 (gtag.js), the Google Tag Manager container ID field and Save">
-  <figcaption><b>(1)</b> Where to send the checkout events, <b>(2)</b> its ID, <b>(3)</b> <b>Save</b>. Copy code stays greyed out until an ID is saved.</figcaption>
+  <img src="images/56-ga4-pixel-step1.png" alt="Checkout row, step 1: Send the checkout events with Google Tag Manager or Straight to GA4 (gtag.js), the container ID field, and the Save and View code buttons; step 2 Add it in Shopify below">
+  <figcaption><b>(1)</b> Where to send the checkout events, <b>(2)</b> its ID, <b>(3)</b> <b>Save</b>, and <b>View code</b> to read the code first.</figcaption>
 </figure>
 
 <h4 id="ga4-step-5">Step 5: Copy the code and add it in Shopify</h4>
-<p>The Checkout lane now shows <b>Code ready</b>. Click <b>Copy code</b>, then <b>Open Customer events</b> (a new tab, so the app stays open). In Customer events click <b>Add custom pixel</b>, name it <b>Growdhi AI events</b>, set <b>Customer privacy</b> to <b>Analytics</b>, paste the code, click <b>Save</b>, then <b>Connect</b>.</p>
+<p>After you save, the Checkout badge shows <b>Code ready</b> and step 1 becomes one highlighted row: your saved choice and ID, "Copy this code into your custom pixel", and on the right <b>Copy code</b>, <b>View code</b> and <b>Edit</b>. Click <b>Copy code</b>. Step 2 is a short checklist: click <b>Open Customer events</b> (a new tab, so the app stays open), then in Shopify:</p>
+<ol>
+  <li>Click <b>Add custom pixel</b>.</li>
+  <li>Name it <b>Growdhi AI events</b>.</li>
+  <li>Set <b>Customer privacy</b> to <b>Analytics</b>.</li>
+  <li>Paste the code, then click <b>Save</b>.</li>
+  <li>Click <b>Connect</b>.</li>
+</ol>
 <figure>
-  <img src="images/57-ga4-pixel-steps-2-3.png" alt="Checkout pixel saved: Checkout lane badge Code ready, step 1 done with the GTM container ID, Copy code button and Open Customer events button">
-  <figcaption><b>(1)</b> Saved: <b>Code ready</b>. <b>(2)</b> <b>Copy code</b>. <b>(3)</b> <b>Open Customer events</b> to add the pixel. The badge stays <b>Code ready</b>: Shopify doesn't tell apps whether the pixel was added.</figcaption>
+  <img src="images/57-ga4-pixel-steps-2-3.png" alt="Checkout pixel saved: Checkout badge Code ready, a highlighted row with the saved GTM container ID and the buttons Copy code, View code and Edit, then step 2 Add it in Shopify with Open Customer events">
+  <figcaption><b>(1)</b> Saved: <b>Code ready</b>. <b>(2)</b> <b>Copy code</b> at the top right of the highlighted row. <b>(3)</b> <b>Open Customer events</b> and the path for adding the pixel. The badge stays <b>Code ready</b>: Shopify doesn't tell apps whether the pixel was added.</figcaption>
+</figure>
+
+<p><b>View code</b> opens the code in a window, with the pixel's name and your choice and ID above it, and its own <b>Copy code</b> button. It always shows the code for the way and ID you have selected; Copy is available once the ID is saved.</p>
+<figure>
+  <img src="images/60-ga4-pixel-code-popup.png" alt="The Custom pixel code window: the code in a dark code box headed Growdhi AI events and Google Tag Manager with the container ID, with Close and Copy code buttons">
+  <figcaption>The <b>View code</b> window: <b>(1)</b> the pixel code for your choice, <b>(2)</b> <b>Copy code</b>, <b>(3)</b> <b>Close</b>.</figcaption>
 </figure>
 
 <h4 id="ga4-step-5-ga4">If you chose Straight to GA4</h4>
-<p>Step 4 then shows your Measurement ID instead. <b>Edit</b> changes the way or the ID: save, then copy the code again and replace it in your custom pixel.</p>
+<p>Step 1 then shows your Measurement ID instead. <b>Edit</b> changes the way or the ID: save, then copy the code again and replace it in your custom pixel.</p>
 <figure>
-  <img src="images/58-ga4-pixel-ga4-route.png" alt="Checkout pixel set to Straight to GA4: step 1 done with GA4 Measurement ID G-AB12CD34EF, sent with gtag.js, and an Edit button">
+  <img src="images/58-ga4-pixel-ga4-route.png" alt="Checkout pixel set to Straight to GA4: the highlighted row shows GA4 Measurement ID G-AB12CD34EF, sent with gtag.js, with Copy code, View code and Edit">
   <figcaption><b>(1)</b> Straight to GA4 with your Measurement ID. <b>(2)</b> <b>Edit</b> to change it; paste the new code in your custom pixel afterwards.</figcaption>
 </figure>
 
